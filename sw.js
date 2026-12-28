@@ -1,4 +1,4 @@
-const CACHE = 'opr-dashboard-v1';
+const CACHE = 'opr-dashboard-v2-20261229';
 const SHELL = [
   './Gerrit_Manifest_v16_hoop.html',
   './manifest.webmanifest',
@@ -7,7 +7,7 @@ const SHELL = [
 ];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).catch(() => {}));
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL.map(url => new Request(url, { cache: 'no-store' })))).catch(() => {}));
   self.skipWaiting();
 });
 
@@ -23,7 +23,7 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req).then(res => {
+      fetch(req, { cache: 'no-store' }).then(res => {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
         return res;
