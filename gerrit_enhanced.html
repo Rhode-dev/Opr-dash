@@ -13595,7 +13595,12 @@ window.addEventListener('beforeunload', function(e){
     if (window.__pwaBound) return;
     window.__pwaBound = true;
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
-      navigator.serviceWorker.register('./sw.js').catch(function () {});
+      navigator.serviceWorker.register('./sw.js').then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (window.__oprSwReloaded) return;
+        window.__oprSwReloaded = true;
+        location.reload();
+      });
     }
     window.addEventListener('beforeinstallprompt', function (e) {
       e.preventDefault(); deferredPrompt = e; refresh();
