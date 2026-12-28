@@ -2,7 +2,7 @@
   "name": "OPR Load Dashboard",
   "short_name": "OPR Dash",
   "description": "Operator load manifest, booking reconciliation and operations control panel",
-  "start_url": "./Gerrit_Manifest_v16_hoop.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0b1220",
