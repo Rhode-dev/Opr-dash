@@ -1,5 +1,7 @@
-const CACHE = 'opr-dashboard-v2-20261229';
+const CACHE = 'opr-dashboard-v3-20261229';
 const SHELL = [
+  './index.html',
+  './gerrit_enhanced.html',
   './Gerrit_Manifest_v16_hoop.html',
   './manifest.webmanifest',
   './icon-192.png',
@@ -7,7 +9,13 @@ const SHELL = [
 ];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL.map(url => new Request(url, { cache: 'no-store' })))).catch(() => {}));
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await Promise.allSettled(SHELL.map(async url => {
+      const resp = await fetch(new Request(url, { cache: 'no-store' }));
+      if (resp && resp.ok) await cache.put(new Request(url), resp.clone());
+    }));
+  })().catch(() => {}));
   self.skipWaiting();
 });
 
@@ -27,7 +35,7 @@ self.addEventListener('fetch', event => {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
         return res;
-      }).catch(() => caches.match(req).then(r => r || caches.match('./Gerrit_Manifest_v16_hoop.html')))
+      }).catch(() => caches.match(req).then(r => r || caches.match('./index.html') || caches.match('./gerrit_enhanced.html') || caches.match('./Gerrit_Manifest_v16_hoop.html')))
     );
     return;
   }
