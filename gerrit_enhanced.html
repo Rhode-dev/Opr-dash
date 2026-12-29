@@ -65,7 +65,7 @@ h1{font-family:var(--ui);font-size:18px;font-weight:800;letter-spacing:-.5px;col
 h1 span{color:var(--accent)}
 .subtitle{font-size:9px;color:var(--muted);letter-spacing:2.5px;text-transform:uppercase;margin-top:2px}
 .header-right{display:flex;align-items:center;gap:8px}
-.status-pill{display:flex;align-items:center;gap:7px;background:rgba(30,41,59,.8);backdrop-filter:blur(12px);border:1px solid var(--border-soft);padding:7px 14px;border-radius:100px;font-size:11px;color:var(--muted)}
+.status-pill{display:flex;align-items:center;gap:7px;background:rgba(30,41,59,.96);border:1px solid var(--border-soft);padding:7px 14px;border-radius:100px;font-size:11px;color:var(--muted)}
 .status-dot{width:7px;height:7px;border-radius:50%;background:var(--muted);flex-shrink:0;transition:background .3s}
 .status-dot.active{background:var(--green);animation:pulse 2s ease-in-out infinite}
 
@@ -330,7 +330,7 @@ main{padding:20px 0;position:relative;z-index:1}
 .kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px;margin-bottom:24px}
 @media(max-width:480px){.kpi-row{grid-template-columns:1fr 1fr;gap:10px}}
 .kpi{
-  background:rgba(30,41,59,.75);backdrop-filter:blur(16px);
+  background:rgba(30,41,59,.96);
   border:1px solid var(--border-soft);border-radius:var(--r-md);
   padding:18px 18px 16px;position:relative;overflow:hidden;
   transition:transform .3s,border-color .3s,box-shadow .3s;cursor:default;
@@ -413,7 +413,7 @@ main{padding:20px 0;position:relative;z-index:1}
 /* ── CHARTS ── */
 .charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}
 @media(max-width:700px){.charts-grid{grid-template-columns:1fr}}
-.chart-card{background:rgba(30,41,59,.75);border:1px solid var(--border-soft);border-radius:var(--r-lg);padding:22px;transition:border-color .3s,transform .3s,box-shadow .3s;animation:fadeUp .4s ease-out both}
+.chart-card{background:rgba(30,41,59,.96);border:1px solid var(--border-soft);border-radius:var(--r-lg);padding:22px;transition:border-color .3s,transform .3s,box-shadow .3s;animation:fadeUp .4s ease-out both}
 .chart-card:hover{border-color:rgba(59,130,246,.4);transform:translateY(-2px);box-shadow:var(--shadow)}
 .chart-card.wide{grid-column:1/-1}
 .card-title{font-family:var(--ui);font-size:12px;font-weight:700;color:var(--white);margin-bottom:3px;display:flex;align-items:center;gap:7px}
@@ -439,7 +439,7 @@ th{padding:11px 14px;text-align:left;font-family:var(--ui);font-size:9px;font-we
 th:hover{color:var(--accent);background:rgba(59,130,246,.05)}
 th .si{opacity:.5;margin-left:3px}
 th:hover .si{opacity:1}
-tbody tr{border-top:1px solid rgba(51,65,85,.35);transition:background .15s}
+tbody tr{border-top:1px solid rgba(51,65,85,.35)}
 tbody tr:hover{background:rgba(59,130,246,.05)}
 tbody tr.inv-row{background:rgba(239,68,68,.04)}
 tbody tr.inv-row:hover{background:rgba(239,68,68,.08)}
@@ -500,6 +500,10 @@ footer strong{color:var(--accent);font-weight:500}
   .hz-check{transition-duration:.35s!important}
 }
 
+.table-more-row td{text-align:center;padding:14px 10px}
+.btn-show-more{background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.35);color:#bfdbfe;border-radius:7px;padding:8px 16px;font-family:var(--mono);font-size:10px;cursor:pointer}
+.btn-show-more:hover{background:rgba(59,130,246,.22);color:#fff}
+
 /* ══════════════════════════════════════════════════════════
    AI AGENT  (offline, trainable manifest assistant)
    ══════════════════════════════════════════════════════════ */
@@ -526,7 +530,7 @@ footer strong{color:var(--accent);font-weight:500}
   border-left:1px solid var(--border-soft);z-index:400;
   display:flex;flex-direction:column;min-height:0;
   transform:translateX(104%);transition:transform .32s cubic-bezier(.4,0,.2,1),width .22s ease;
-  box-shadow:-24px 0 70px rgba(0,0,0,.55);
+  box-shadow:-10px 0 32px rgba(0,0,0,.45);
 }
 #aiPanel.ai-wide{width:min(560px,100vw)}
 #aiPanel.open{transform:none}
@@ -973,8 +977,7 @@ footer strong{color:var(--accent);font-weight:500}
 
 /* ── CLOUD SYNC (Supabase) ── */
 #syncOverlay{
-  display:none;position:fixed;inset:0;z-index:520;background:rgba(2,6,23,.72);
-  backdrop-filter:blur(5px);align-items:center;justify-content:center;padding:18px;
+  display:none;position:fixed;inset:0;z-index:520;background:rgba(2,6,23,.86);align-items:center;justify-content:center;padding:18px;
 }
 #syncOverlay.open{display:flex}
 #syncModal{
@@ -1154,7 +1157,7 @@ body.auth-locked{overflow:hidden}
 #opsOpenBtn{display:flex;align-items:center;gap:7px;padding:9px 14px;margin:0;width:auto;justify-content:flex-start;color:#fcd34d}
 #opsOpenBtn:hover{color:#fff}
 .ops-badge{min-width:16px;text-align:center;font-family:var(--mono);font-size:8.5px;padding:1px 5px;border-radius:100px;background:rgba(245,158,11,.18);border:1px solid rgba(245,158,11,.35);color:#fcd34d}
-#opsOverlay{display:none;position:fixed;inset:0;z-index:520;background:rgba(2,6,23,.72);backdrop-filter:blur(5px);align-items:center;justify-content:center;padding:18px}
+#opsOverlay{display:none;position:fixed;inset:0;z-index:520;background:rgba(2,6,23,.86);align-items:center;justify-content:center;padding:18px}
 #opsOverlay.open{display:flex}
 #opsModal{width:min(900px,100%);max-height:92vh;display:flex;flex-direction:column;overflow:hidden;background:rgba(15,23,42,.98);border:1px solid var(--border);border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
 .ops-head{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--border-soft);flex:none}
@@ -3573,6 +3576,7 @@ document.getElementById('reconCancelRefs').addEventListener('click', function(){
 document.getElementById('reconLoadPrompt').addEventListener('click', function(e){ if(e.target === this) settleReconChoice(null); });
 
 function processFileNow(file, origin){
+  tableLimit = 200;
   if(HoopShot.isBusy()) return;                     // one shot at a time
   if(window.Ops) Ops.beforeLoad(file.name);
   const shot = HoopShot.launch(file, origin);       // null if the upload zone isn't on screen
@@ -4062,7 +4066,7 @@ document.getElementById('resetBtn').addEventListener('click',()=>{
   renderAll();
   updateActiveBadge();
 });
-document.getElementById('tableSearch').addEventListener('input',renderTable);
+document.getElementById('tableSearch').addEventListener('input', ()=>{ tableLimit = 200; renderTable(); });
 
 function updateActiveBadge(){
   const n = ['fOPR','fSzTp','fFE','fPOL','fPOD'].filter(id=>multiFilters[id]?filterValues(id).length>0:document.getElementById(id).value!=='').length + (kpiCategory?1:0);
@@ -4260,6 +4264,7 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeDrawer(); });
    RENDER ALL
 ════════════════════════════════════════════════════════════ */
 function renderAll(){
+  tableLimit = 200;
   const filtered = getFiltered();
   const agg      = aggregate(filtered);
   // ⚡ Filter-sensitive validation — runs only on current filtered set
@@ -4368,6 +4373,7 @@ const CD = ()=>({
 });
 
 function renderCharts(agg){
+  if(window.Chart && Chart.defaults){ try { Chart.defaults.animation = false; } catch(e){} }
   const oprs  = [...new Set(agg.map(r=>r.OPR))].sort();
   const sztps = [...new Set(agg.map(r=>r.SzTp))].sort();
   const pods  = [...new Set(agg.map(r=>r.POD))].sort();
@@ -4402,6 +4408,8 @@ function renderCharts(agg){
 
 /* ── TABLE ── */
 let lastRows = [];
+let tableLimit = 200;
+const TABLE_CHUNK = 200;
 function renderTable(input){
   const rows = Array.isArray(input) ? input : lastRows;
   if(Array.isArray(input)) lastRows = rows;
@@ -4433,7 +4441,8 @@ function renderTable(input){
   document.getElementById('tableCount').textContent=`${sorted.length.toLocaleString()} rows`;
   empty.classList.toggle('show',!sorted.length);
 
-  body.innerHTML = sorted.map(v=>{
+  const shownRows = sorted.slice(0, tableLimit);
+  let tableHtml = shownRows.map(v=>{
     const ckey = String(v.Container||'').trim().toUpperCase().replace(/\s+/g,'');
     const isInv  = !!(v.Container && invalidSet.has(ckey));
     const dupCount = dupMap.get(ckey)||0;
@@ -4467,6 +4476,15 @@ function renderTable(input){
       <td style="text-align:center">${v._rid!=null?`<button type="button" class="btn-row-edit" title="Edit this line item" onclick="openEditFromRid(${v._rid})">✎</button>`:''}</td>
     </tr>`;
   }).join('');
+  if (sorted.length > shownRows.length) {
+    tableHtml += '<tr class="table-more-row"><td colspan="10"><button type="button" id="tableMoreBtn" class="btn-show-more">Show ' + Math.min(TABLE_CHUNK, sorted.length - shownRows.length) + ' more · ' + (sorted.length - shownRows.length) + ' remaining</button></td></tr>';
+  }
+  body.innerHTML = tableHtml;
+  const moreBtn = document.getElementById('tableMoreBtn');
+  if (moreBtn) moreBtn.addEventListener('click', function () {
+    tableLimit += TABLE_CHUNK;
+    renderTable();
+  });
 }
 
 document.querySelectorAll('th[data-col]').forEach(th=>{
@@ -7729,17 +7747,20 @@ window.addEventListener('beforeunload', function(e){
   function restoreChat() {
     loadChatLog();
     if (!chatLog.length) { updateConvoBar(); return; }
+    var html = '';
     chatLog.slice(-40).forEach(function (e) {
       if (e.role === 'user') {
-        addMsg('user', esc(e.text).replace(/\n/g, '<br>'));
+        html += '<div class="ai-msg user"><div class="bubble">' + esc(e.text).replace(/\n/g, '<br>') + '</div></div>';
       } else {
         var mode = e.mode === 'deepseek' ? 'DeepSeek' : 'Local AI';
-        addMsg('bot', '<div class="ai-card"><div class="ai-note" style="margin:0 0 5px;font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:1px">' + esc(mode) + (e.title ? ' · ' + esc(e.title) : '') + '</div><div class="ai-note" style="margin:0">' + esc(e.text).replace(/\n/g, '<br>') + '</div></div>');
+        html += '<div class="ai-msg bot"><div class="bubble"><div class="ai-card"><div class="ai-note" style="margin:0 0 5px;font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:1px">' + esc(mode) + (e.title ? ' · ' + esc(e.title) : '') + '</div><div class="ai-note" style="margin:0">' + esc(e.text).replace(/\n/g, '<br>') + '</div></div></div></div>';
       }
     });
+    if (messages) messages.innerHTML = html;
     welcomed = true;
     dataWelcomed = true;
     updateConvoBar();
+    setTimeout(scrollChat, 30);
   }
   function clearChat() {
     chatLog = [];
@@ -13618,14 +13639,22 @@ window.addEventListener('beforeunload', function(e){
     window.addEventListener('online', function () { flushPending(); refresh(); });
     window.addEventListener('beforeunload', function () { if (hasData()) saveDraft(true); });
     var lastSig = '';
+    function savingBlocked() {
+      var ids = ['modalOverlay', 'opsOverlay', 'syncOverlay', 'aiPanel', 'drawer'];
+      for (var i = 0; i < ids.length; i++) {
+        var el = document.getElementById(ids[i]);
+        if (el && (el.classList.contains('active') || el.classList.contains('open'))) return true;
+      }
+      return false;
+    }
     timer = setInterval(function () {
-      if (!hasData()) return;
+      if (!hasData() || savingBlocked()) return;
       var dirty = typeof dataDirty !== 'undefined' && !!dataDirty;
       var sig = allData.length + '|' + (dirty ? 1 : 0);
       if (dirty || sig !== lastSig) saveDraft(true);
       lastSig = sig;
       if (!navigator.onLine && dirty) setPending();
-    }, 5000);
+    }, 15000);
     refresh();
     setTimeout(flushPending, 1500);
   }
