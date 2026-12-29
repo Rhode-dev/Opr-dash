@@ -9507,9 +9507,13 @@ window.addEventListener('beforeunload', function(e){
       });
     });
     var usedProposal = {};
+    var allExact = {};
+    lists.forEach(function (l) {
+      l.items.forEach(function (item) { allExact[item.ctnr] = 1; });
+    });
     rs.forEach(function (row) {
       var c = ctnrOf(row);
-      if (!c || listIndex[c]) return;
+      if (!c || listIndex[c] || allExact[c]) return;
       var o = oprOf(row);
       var best = null, bestD = 99, serialFix = false;
       if (covered[o]) {
@@ -9530,6 +9534,7 @@ window.addEventListener('beforeunload', function(e){
       if (!best) {
         var serialPool = bySerial[c.slice(-7)] || [];
         var candidates = serialPool.filter(function (e) {
+          if (e.item.ctnr === c) return false;
           if (exactMatched[e.item.ctnr] || usedProposal[e.item.ctnr]) return false;
           var a = sizeClass(e.item.size), b = sizeClass(sztpOf(row));
           return !(a && b && a !== b);
