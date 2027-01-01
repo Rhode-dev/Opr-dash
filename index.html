@@ -65,7 +65,7 @@ h1{font-family:var(--ui);font-size:18px;font-weight:800;letter-spacing:-.5px;col
 h1 span{color:var(--accent)}
 .subtitle{font-size:9px;color:var(--muted);letter-spacing:2.5px;text-transform:uppercase;margin-top:2px}
 .header-right{display:flex;align-items:center;gap:8px}
-.status-pill{display:flex;align-items:center;gap:7px;background:rgba(30,41,59,.96);border:1px solid var(--border-soft);padding:7px 14px;border-radius:100px;font-size:11px;color:var(--muted)}
+.status-pill{display:flex;align-items:center;gap:7px;background:rgba(30,41,59,.8);backdrop-filter:blur(12px);border:1px solid var(--border-soft);padding:7px 14px;border-radius:100px;font-size:11px;color:var(--muted)}
 .status-dot{width:7px;height:7px;border-radius:50%;background:var(--muted);flex-shrink:0;transition:background .3s}
 .status-dot.active{background:var(--green);animation:pulse 2s ease-in-out infinite}
 
@@ -330,7 +330,7 @@ main{padding:20px 0;position:relative;z-index:1}
 .kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px;margin-bottom:24px}
 @media(max-width:480px){.kpi-row{grid-template-columns:1fr 1fr;gap:10px}}
 .kpi{
-  background:rgba(30,41,59,.96);
+  background:rgba(30,41,59,.75);backdrop-filter:blur(16px);
   border:1px solid var(--border-soft);border-radius:var(--r-md);
   padding:18px 18px 16px;position:relative;overflow:hidden;
   transition:transform .3s,border-color .3s,box-shadow .3s;cursor:default;
@@ -413,7 +413,7 @@ main{padding:20px 0;position:relative;z-index:1}
 /* ── CHARTS ── */
 .charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}
 @media(max-width:700px){.charts-grid{grid-template-columns:1fr}}
-.chart-card{background:rgba(30,41,59,.96);border:1px solid var(--border-soft);border-radius:var(--r-lg);padding:22px;transition:border-color .3s,transform .3s,box-shadow .3s;animation:fadeUp .4s ease-out both}
+.chart-card{background:rgba(30,41,59,.75);border:1px solid var(--border-soft);border-radius:var(--r-lg);padding:22px;transition:border-color .3s,transform .3s,box-shadow .3s;animation:fadeUp .4s ease-out both}
 .chart-card:hover{border-color:rgba(59,130,246,.4);transform:translateY(-2px);box-shadow:var(--shadow)}
 .chart-card.wide{grid-column:1/-1}
 .card-title{font-family:var(--ui);font-size:12px;font-weight:700;color:var(--white);margin-bottom:3px;display:flex;align-items:center;gap:7px}
@@ -439,7 +439,7 @@ th{padding:11px 14px;text-align:left;font-family:var(--ui);font-size:9px;font-we
 th:hover{color:var(--accent);background:rgba(59,130,246,.05)}
 th .si{opacity:.5;margin-left:3px}
 th:hover .si{opacity:1}
-tbody tr{border-top:1px solid rgba(51,65,85,.35)}
+tbody tr{border-top:1px solid rgba(51,65,85,.35);transition:background .15s}
 tbody tr:hover{background:rgba(59,130,246,.05)}
 tbody tr.inv-row{background:rgba(239,68,68,.04)}
 tbody tr.inv-row:hover{background:rgba(239,68,68,.08)}
@@ -500,10 +500,6 @@ footer strong{color:var(--accent);font-weight:500}
   .hz-check{transition-duration:.35s!important}
 }
 
-.table-more-row td{text-align:center;padding:14px 10px}
-.btn-show-more{background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.35);color:#bfdbfe;border-radius:7px;padding:8px 16px;font-family:var(--mono);font-size:10px;cursor:pointer}
-.btn-show-more:hover{background:rgba(59,130,246,.22);color:#fff}
-
 /* ══════════════════════════════════════════════════════════
    AI AGENT  (offline, trainable manifest assistant)
    ══════════════════════════════════════════════════════════ */
@@ -530,7 +526,7 @@ footer strong{color:var(--accent);font-weight:500}
   border-left:1px solid var(--border-soft);z-index:400;
   display:flex;flex-direction:column;min-height:0;
   transform:translateX(104%);transition:transform .32s cubic-bezier(.4,0,.2,1),width .22s ease;
-  box-shadow:-10px 0 32px rgba(0,0,0,.45);
+  box-shadow:-24px 0 70px rgba(0,0,0,.55);
 }
 #aiPanel.ai-wide{width:min(560px,100vw)}
 #aiPanel.open{transform:none}
@@ -975,141 +971,10 @@ footer strong{color:var(--accent);font-weight:500}
   .rc-chip .nm{max-width:150px}
 }
 
-.rc-kpi-btn{font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,background .15s,transform .15s;-webkit-appearance:none;appearance:none}
-.rc-kpi-btn:hover{border-color:var(--accent);background:rgba(59,130,246,.12);transform:translateY(-1px)}
-.rc-kpi-btn:active{transform:translateY(0)}
-.rc-kpi-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.rc-breakdown{margin:0 0 12px;padding:11px;border:1px solid rgba(59,130,246,.35);border-radius:9px;background:rgba(30,58,138,.12)}
-.rc-breakdown[hidden]{display:none}
-.rc-bd-head{display:flex;align-items:flex-start;gap:10px;justify-content:space-between;margin-bottom:8px}
-.rc-bd-head b{font-family:var(--ui);font-size:12px;color:#fff}
-.rc-bd-sub{font-size:8px;color:var(--muted);margin-top:2px}
-.rc-bd-sec{font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:#93c5fd;margin:10px 0 4px}
-.rc-bd-wrap{overflow-x:auto;border:1px solid var(--border-soft);border-radius:7px}
-.rc-bd-tbl{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:9px}
-.rc-bd-tbl th{padding:6px 8px;text-align:left;color:var(--muted);font-family:var(--ui);font-size:8px;text-transform:uppercase;letter-spacing:.7px;border-bottom:1px solid var(--border-soft);white-space:nowrap}
-.rc-bd-tbl td{padding:6px 8px;border-top:1px solid rgba(51,65,85,.3);white-space:nowrap}
-.rc-bd-tbl td.r,.rc-bd-tbl th.r{text-align:right}
-.rc-bd-tbl td.opr{color:#fff;font-weight:700}
-.rc-bd-tbl tfoot td{background:rgba(15,23,42,.45);font-weight:700;color:#fff}
-@media(max-width:640px){.rc-bd-head{flex-direction:column}.rc-bd-head .rc-mini{align-self:flex-end}}
-
-.rc-chip[data-open-list]{cursor:pointer}
-.rc-chip[data-open-list] .nm{cursor:pointer}
-.rc-list-panel{margin:0 0 12px;padding:10px;border:1px solid rgba(59,130,246,.35);border-radius:9px;background:rgba(30,58,138,.1)}
-.rc-list-panel[hidden]{display:none}
-.rc-lp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:7px}
-.rc-lp-head b{font-family:var(--ui);font-size:12px;color:#fff}
-.rc-lp-sub{font-size:8px;color:var(--muted);margin-top:2px}
-.rc-lp-search{width:100%;height:31px;border:1px solid #334155;border-radius:5px;background:#111c30;color:#e2e8f0;padding:0 9px;font-family:var(--mono);font-size:10px;outline:none;margin-bottom:4px}
-.rc-lp-search:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(59,130,246,.15)}
-.rc-lp-count{font-family:var(--mono);font-size:8px;color:var(--muted);margin:0 0 6px}
-.rc-list-panel .rc-tblwrap{max-height:360px;overflow:auto}
-.rc-list-panel .rc-tbl{min-width:1000px}
-.rc-list-panel .rc-tbl tbody td{padding:5px 7px;font-size:9.5px}
-
-.rc-lp-sheet{margin-top:9px}
-.rc-lp-sheet-title{font-family:var(--ui);font-size:9px;font-weight:700;color:#bfdbfe;padding:4px 2px;border-bottom:1px solid var(--border-soft);margin-bottom:3px}
-.rc-list-panel .rc-tbl th{font-size:8px;padding:6px 7px}
-.rc-list-panel .rc-tbl td{font-size:9px}
-
-.rc-lp-tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--border-soft);margin:0 0 6px;padding-bottom:3px}
-.rc-lp-tab{border:1px solid var(--border-soft);background:rgba(15,23,42,.5);color:var(--muted);border-radius:6px 6px 0 0;padding:5px 9px;font-family:var(--mono);font-size:8px;cursor:pointer;white-space:nowrap}
-.rc-lp-tab span{margin-left:4px;color:var(--accent);font-size:7px}
-.rc-lp-tab:hover{color:#fff}
-.rc-lp-tab.active{background:rgba(37,99,235,.22);border-color:rgba(59,130,246,.6);color:#fff}
-.rc-lp-selectbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:5px 0 6px;font-family:var(--mono);font-size:8px;color:var(--muted)}
-.rc-lp-selectbar button{padding:4px 7px}
-.rc-lp-selectbar button:disabled{opacity:.4;cursor:default}
-.rc-lp-check{width:28px;text-align:center!important;padding-left:5px!important;padding-right:5px!important}
-.rc-lp-check input{cursor:pointer}
-
-.rc-lp-head-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-.rc-lp-sizebar{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:0 0 6px;font-family:var(--mono);font-size:8px;color:var(--muted)}
-.rc-lp-sizelabel{text-transform:uppercase;letter-spacing:.08em;margin-right:2px}
-.rc-lp-size-btn{border:1px solid var(--border-soft);background:rgba(15,23,42,.45);color:var(--muted);border-radius:5px;padding:4px 8px;cursor:pointer;font-family:var(--mono);font-size:8px}
-.rc-lp-size-btn b{color:#bfdbfe;margin-left:3px}
-.rc-lp-size-btn:hover{color:#fff}
-.rc-lp-size-btn.active{background:rgba(37,99,235,.24);border-color:rgba(59,130,246,.65);color:#fff}
-.rc-lp-addform{margin:0 0 8px;padding:9px;border:1px solid rgba(59,130,246,.3);border-radius:8px;background:rgba(15,23,42,.55)}
-.rc-lp-addform[hidden]{display:none}
-.rc-lp-addgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px}
-.rc-lp-addgrid label{display:flex;flex-direction:column;gap:2px;font-family:var(--mono);font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.rc-lp-addgrid input,.rc-lp-addgrid select{width:100%;height:29px;border:1px solid #334155;border-radius:4px;background:#111c30;color:#e2e8f0;padding:0 7px;font-family:var(--mono);font-size:9px;outline:none;text-transform:none}
-.rc-lp-addgrid input:focus,.rc-lp-addgrid select:focus{border-color:var(--accent)}
-.rc-lp-addactions{display:flex;align-items:center;gap:6px;margin-top:8px}
-
-.rc-list-detail{margin:0 0 12px;padding:11px;border:1px solid rgba(59,130,246,.35);border-radius:9px;background:rgba(30,58,138,.1)}
-.rc-list-detail[hidden]{display:none}
-.rc-bd-empty{padding:14px;color:var(--muted);font-family:var(--mono);font-size:9px}
-
-.rc-lp-sortbar{display:flex;align-items:center;gap:5px;margin:0 0 7px;font-family:var(--mono);font-size:8px;color:var(--muted)}
-.rc-lp-sortbar label{text-transform:uppercase;letter-spacing:.07em}
-.rc-lp-sortbar select{height:26px;border:1px solid var(--border-soft);border-radius:5px;background:#111c30;color:#dbeafe;padding:0 6px;font-family:var(--mono);font-size:8px;outline:none}
-.rc-lp-sortbar select:focus{border-color:var(--accent)}
-th.rc-sortable{cursor:pointer;color:#bfdbfe;user-select:none}
-th.rc-sortable:hover{color:#fff}
-
-.rc-tbl tbody tr.rc-manual-row td{background:rgba(239,68,68,.14);color:#fecaca}
-.rc-tbl tbody tr.rc-manual-row:hover td{background:rgba(239,68,68,.22)}
-.rc-tbl tbody tr.rc-manual-row td:first-child{box-shadow:inset 3px 0 0 #ef4444}
-.rc-manual-tag{display:inline-block;margin-left:4px;padding:1px 4px;border:1px solid rgba(248,113,113,.65);border-radius:4px;color:#fca5a5;font-family:var(--mono);font-size:7px;letter-spacing:.06em;vertical-align:middle;background:transparent;cursor:pointer}
-
-.rc-lp-tools,.rc-lp-exportbar{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:0 0 6px;font-family:var(--mono);font-size:8px;color:var(--muted)}
-.rc-lp-tools select,.rc-lp-tools input,.rc-lp-exportbar select{height:26px;border:1px solid var(--border-soft);border-radius:5px;background:#111c30;color:#dbeafe;padding:0 6px;font-family:var(--mono);font-size:8px;outline:none;min-width:0}
-.rc-lp-tools input{width:105px}
-.rc-lp-tools select:focus,.rc-lp-tools input:focus,.rc-lp-exportbar select:focus{border-color:var(--accent)}
-.rc-lp-searchall{display:flex;align-items:center;gap:3px;white-space:nowrap;cursor:pointer}
-.rc-lp-searchall input{margin:0;width:auto;height:auto}
-.rc-lp-exportbar button{padding:4px 7px}
-.rc-lp-warn{margin-top:6px;padding:6px 8px;border:1px solid rgba(249,115,22,.45);border-radius:5px;color:#fdba74;font-family:var(--mono);font-size:8px;line-height:1.45}
-.rc-lp-warn[hidden]{display:none}
-.rc-list-status{display:inline-block;margin-left:3px;padding:1px 4px;border:1px solid rgba(148,163,184,.4);border-radius:4px;font-family:var(--mono);font-size:6.5px;letter-spacing:.04em;cursor:pointer;vertical-align:middle;background:rgba(15,23,42,.5);color:#94a3b8}
-.rc-list-status:hover{filter:brightness(1.3)}
-.rc-list-status.matched{color:#6ee7b7;border-color:rgba(16,185,129,.5)}
-.rc-list-status.manual{color:#fca5a5;border-color:rgba(248,113,113,.6)}
-.rc-list-status.opr,.rc-list-status.ctnr,.rc-list-status.num,.rc-list-status.size{color:#fcd34d;border-color:rgba(245,158,11,.5)}
-.rc-list-status.missing,.rc-list-status.extra{color:#fdba74;border-color:rgba(249,115,22,.55)}
-.rc-lp-actions{width:76px;text-align:center!important}
-.rc-lp-actions .rc-mini{padding:2px 5px;font-size:7px}
-.rc-list-panel.rc-lp-compact .rc-tbl tbody td,.rc-list-panel.rc-lp-compact .rc-tbl thead th{padding-top:3px;padding-bottom:3px;font-size:8.5px}
-.rc-list-panel.rc-lp-compact .rc-lp-addgrid input,.rc-list-panel.rc-lp-compact .rc-lp-addgrid select{height:24px}
-@media(max-width:640px){.rc-lp-tools input{width:92px}.rc-lp-head-actions{width:100%}}
-@media print{
-  body *{visibility:hidden!important}
-  #rcListContents,#rcListContents *{visibility:visible!important}
-  #rcListContents{position:absolute;left:0;top:0;width:100%;border:0;background:#fff;color:#000;box-shadow:none}
-  #rcListContents .rc-tblwrap{overflow:visible;max-height:none}
-  #rcListContents .rc-tbl{min-width:0}
-  #rcListContents .rc-tbl thead th{position:static;background:#eee!important;color:#000!important}
-  #rcListContents .rc-tbl tbody td{color:#000!important;background:#fff!important}
-  #rcListContents .rc-lp-head-actions,#rcListContents .rc-lp-tools,#rcListContents .rc-lp-exportbar,#rcListContents .rc-lp-selectbar,#rcListContents .rc-lp-tabs,#rcListContents .rc-lp-sizebar,#rcListContents .rc-lp-sortbar,#rcListContents .rc-lp-search,#rcListContents .rc-lp-count{display:none!important}
-}
-
-.rc-lp-legend{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 6px;font-family:var(--mono);font-size:7.5px;color:var(--muted)}
-.rc-lp-legend .rc-manual-tag{margin-left:0}
-.rc-list-panel .rc-tbl thead th{position:sticky;top:0;z-index:5;background:rgba(36,48,68,.98)}
-.rc-list-panel .rc-tbl tbody td:nth-child(1),.rc-list-panel .rc-tbl thead th:nth-child(1){position:sticky;left:0;z-index:3;background:#0f1b2f}
-.rc-list-panel .rc-tbl tbody td:nth-child(2),.rc-list-panel .rc-tbl thead th:nth-child(2){position:sticky;left:28px;z-index:3;background:#0f1b2f}
-.rc-list-panel .rc-tbl tbody tr.rc-manual-row td:nth-child(1),.rc-list-panel .rc-tbl tbody tr.rc-manual-row td:nth-child(2){background:#3a1d25}
-
-.rc-lp-legend-btn{appearance:none;font:inherit;cursor:pointer;padding:1px 4px;line-height:1.3}
-.rc-lp-legend-btn:hover{filter:brightness(1.35);text-decoration:underline}
-.rc-lp-legend-btn.active{outline:2px solid rgba(59,130,246,.8);outline-offset:1px;background:rgba(59,130,246,.18)}
-.rc-lp-legend-btn.rc-manual-tag{margin-left:0;background:transparent}
-
-th.rc-col-head{position:relative;cursor:pointer;padding-right:30px!important;overflow:hidden}
-.rc-col-title{position:relative;z-index:1}
-.rc-col-caret{position:absolute;right:8px;top:50%;transform:translateY(-50%);color:#93c5fd;font-size:8px;z-index:1}
-.rc-col-filter-value{display:block;margin-top:2px;max-width:105px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#bfdbfe;font-family:var(--mono);font-size:7px;font-weight:400;letter-spacing:0;text-transform:none;position:relative;z-index:1}
-th.rc-col-head.rc-col-filtered{background:rgba(37,99,235,.2)!important;box-shadow:inset 0 -2px 0 #60a5fa}
-th.rc-col-head .rc-col-filter{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:5;border:0;padding:0;margin:0;appearance:auto}
-th.rc-col-head .rc-col-filter:focus-visible{outline:2px solid #60a5fa;outline-offset:-2px}
-@media print{.rc-col-head .rc-col-filter{display:none}}
-
 /* ── CLOUD SYNC (Supabase) ── */
 #syncOverlay{
-  display:none;position:fixed;inset:0;z-index:520;background:rgba(2,6,23,.86);align-items:center;justify-content:center;padding:18px;
+  display:none;position:fixed;inset:0;z-index:520;background:rgba(2,6,23,.72);
+  backdrop-filter:blur(5px);align-items:center;justify-content:center;padding:18px;
 }
 #syncOverlay.open{display:flex}
 #syncModal{
@@ -1289,7 +1154,7 @@ body.auth-locked{overflow:hidden}
 #opsOpenBtn{display:flex;align-items:center;gap:7px;padding:9px 14px;margin:0;width:auto;justify-content:flex-start;color:#fcd34d}
 #opsOpenBtn:hover{color:#fff}
 .ops-badge{min-width:16px;text-align:center;font-family:var(--mono);font-size:8.5px;padding:1px 5px;border-radius:100px;background:rgba(245,158,11,.18);border:1px solid rgba(245,158,11,.35);color:#fcd34d}
-#opsOverlay{display:none;position:fixed;inset:0;z-index:520;background:rgba(2,6,23,.86);align-items:center;justify-content:center;padding:18px}
+#opsOverlay{display:none;position:fixed;inset:0;z-index:520;background:rgba(2,6,23,.72);backdrop-filter:blur(5px);align-items:center;justify-content:center;padding:18px}
 #opsOverlay.open{display:flex}
 #opsModal{width:min(900px,100%);max-height:92vh;display:flex;flex-direction:column;overflow:hidden;background:rgba(15,23,42,.98);border:1px solid var(--border);border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
 .ops-head{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--border-soft);flex:none}
@@ -1829,7 +1694,6 @@ body.shared-view #rcSection{display:none!important}
               <span class="rc-fe-hint" id="rcBkgFeHint"></span>
             </div>
             <div class="rc-banner" id="rcBkgBanner" hidden></div>
-            <div class="rc-breakdown" id="rcBalanceBreakdown" hidden></div>
             <div id="rcBkgMap"></div>
             <div class="rc-tools">
               <label class="rc-check"><input type="checkbox" id="rcOverOnly"> Overbooked only</label>
@@ -1855,105 +1719,7 @@ body.shared-view #rcSection{display:none!important}
           </div>
 
           <div class="rc-pane" id="rcListsPane" hidden>
-            <div class="rc-list-panel" id="rcListContents" hidden>
-              <div class="rc-lp-head">
-                <div>
-                  <b id="rcListTitle">Loading list</b>
-                  <div class="rc-lp-sub" id="rcListMeta"></div>
-                </div>
-                <div class="rc-lp-head-actions">
-                  <button type="button" class="rc-mini" id="rcListAddBtn">+ Add container</button>
-                  <button type="button" class="rc-mini" id="rcListSnapshotBtn">Snapshot</button>
-                  <button type="button" class="rc-mini" id="rcListCompareBtn">Compare</button>
-                  <button type="button" class="rc-mini" id="rcListPrintBtn">Print</button>
-                  <button type="button" class="rc-mini" id="rcListClose" aria-label="Close loading list contents">Close</button>
-                </div>
-              </div>
-              <div class="rc-lp-tabs" id="rcListSheetTabs" role="tablist" aria-label="Workbook sheets"></div>
-              <div class="rc-lp-sizebar" id="rcListSizeTabs" role="group" aria-label="Container size"></div>
-              <div class="rc-lp-sortbar">
-                <label for="rcListSort">Container sort</label>
-                <select id="rcListSort" aria-label="Sort loading list by container number">
-                  <option value="">Sheet order</option>
-                  <option value="az">Container A → Z</option>
-                  <option value="za">Container Z → A</option>
-                </select>
-              </div>
-              <div class="rc-lp-tools">
-                <select id="rcListRowFilter" aria-label="Filter rows">
-                  <option value="">All rows</option>
-                  <option value="manual">Manual only</option>
-                  <option value="verified">Verified only</option>
-                  <option value="unverified">Unverified only</option>
-                </select>
-                <select id="rcListStatusFilter" aria-label="Filter by manifest status">
-                  <option value="">All statuses</option>
-                  <option value="manual">Manual</option>
-                  <option value="matched">Matched</option>
-                  <option value="opr">OPR mismatch</option>
-                  <option value="ctnr">Container mismatch</option>
-                  <option value="num">Number mismatch</option>
-                  <option value="size">Size mismatch</option>
-                  <option value="missing">Missing</option>
-                  <option value="extra">List only</option>
-                </select>
-                <label class="rc-lp-searchall"><input type="checkbox" id="rcListSearchAll"> Search all sheets</label>
-              </div>
-              <div class="rc-lp-exportbar">
-                <select id="rcListExportScope" aria-label="Export scope">
-                  <option value="all">Full workbook</option>
-                  <option value="sheet">Current sheet</option>
-                  <option value="selected">Selected containers</option>
-                  <option value="manual">Manual additions</option>
-                </select>
-                <button type="button" class="rc-mini" id="rcListExportBtn">Export list</button>
-                <button type="button" class="rc-mini" id="rcListReportBtn">Export checks</button>
-                <button type="button" class="rc-mini" id="rcListCompactBtn">Compact</button>
-                <button type="button" class="rc-mini" id="rcListClearFilters">Clear filters</button>
-              </div>
-              <div class="rc-lp-legend" id="rcListLegend">
-                <button type="button" class="rc-lp-legend-btn rc-manual-tag" data-rc-legend-status="manual">MANUAL</button> added manually
-                <button type="button" class="rc-lp-legend-btn rc-list-status matched" data-rc-legend-status="matched">MATCHED</button> manifest match
-                <button type="button" class="rc-lp-legend-btn rc-list-status extra" data-rc-legend-status="extra">LIST ONLY</button> not in manifest
-                <button type="button" class="rc-lp-legend-btn rc-list-status opr" data-rc-legend-status="opr">OPR MISMATCH</button> reconciliation issue
-                <button type="button" class="rc-mini" id="rcListStatusFilterClear" hidden></button>
-              </div>
-              <form class="rc-lp-addform" id="rcListAddForm" hidden>
-                <div class="rc-lp-addgrid">
-                  <label>Container No.<input id="rcAddCtnr" placeholder="required" autocomplete="off"></label>
-                  <label>Size/Type<input id="rcAddSize" placeholder="20/40 code e.g. 22G0"></label>
-                  <label>Operator<input id="rcAddOpr" placeholder="OVP"></label>
-                  <label>POL<input id="rcAddPol" placeholder="KEMBA"></label>
-                  <label>POD<input id="rcAddPod" placeholder="CNTAO"></label>
-                  <label>Slot<input id="rcAddSlot" placeholder="optional"></label>
-                  <label>Seal<input id="rcAddSeal" placeholder="optional"></label>
-                  <label>Weight<input id="rcAddWeight" placeholder="optional"></label>
-                  <label>F/E<select id="rcAddFe"><option value="">—</option><option value="E">Empty</option><option value="F">Full</option></select></label>
-                  <label>Booking<input id="rcAddBooking" placeholder="optional"></label>
-                  <label>BL<input id="rcAddBl" placeholder="optional"></label>
-                </div>
-                <div class="rc-lp-addactions">
-                  <button type="submit" class="rc-btn primary" id="rcListAddSave">Add to list</button>
-                  <button type="button" class="rc-mini" id="rcListAddCancel">Cancel</button>
-                </div>
-                <div class="rc-lp-warn" id="rcListAddWarnings" hidden></div>
-              </form>
-              <div class="rc-lp-selectbar">
-                <span id="rcListVerifiedCount">Verified 0 / 0</span>
-                <span id="rcListSelectedCount">0 selected</span>
-                <button type="button" class="rc-mini" id="rcListVerifySelected">Verify selected</button>
-                <button type="button" class="rc-mini" id="rcListUnverifySelected">Unverify selected</button>
-                <button type="button" class="rc-mini" id="rcListDeleteManual">Delete manual selected</button>
-                <button type="button" class="rc-mini" id="rcListCopySelected">Copy selected containers</button>
-                <button type="button" class="rc-mini" id="rcListClearSelected">Clear</button>
-                <button type="button" class="rc-mini" id="rcListUndoDelete" hidden>Undo delete</button>
-              </div>
-              <input type="search" class="rc-lp-search" id="rcListSearch" placeholder="Search container, SQ/RN, operator, POD, size, slot, seal, booking…" autocomplete="off">
-              <div class="rc-lp-count" id="rcListCount"></div>
-              <div id="rcListTables" class="rc-list-tables"></div>
-            </div>
             <div class="rc-kpis" id="rcLlKpis"></div>
-            <div class="rc-list-detail" id="rcListDetail" hidden></div>
             <div class="rc-tools">
               <select class="rc-mini" id="rcIssueFilter" aria-label="Filter issues">
                 <option value="all">All issues</option>
@@ -3807,7 +3573,6 @@ document.getElementById('reconCancelRefs').addEventListener('click', function(){
 document.getElementById('reconLoadPrompt').addEventListener('click', function(e){ if(e.target === this) settleReconChoice(null); });
 
 function processFileNow(file, origin){
-  tableLimit = 200;
   if(HoopShot.isBusy()) return;                     // one shot at a time
   if(window.Ops) Ops.beforeLoad(file.name);
   const shot = HoopShot.launch(file, origin);       // null if the upload zone isn't on screen
@@ -4297,7 +4062,7 @@ document.getElementById('resetBtn').addEventListener('click',()=>{
   renderAll();
   updateActiveBadge();
 });
-document.getElementById('tableSearch').addEventListener('input', ()=>{ tableLimit = 200; renderTable(); });
+document.getElementById('tableSearch').addEventListener('input',renderTable);
 
 function updateActiveBadge(){
   const n = ['fOPR','fSzTp','fFE','fPOL','fPOD'].filter(id=>multiFilters[id]?filterValues(id).length>0:document.getElementById(id).value!=='').length + (kpiCategory?1:0);
@@ -4495,7 +4260,6 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeDrawer(); });
    RENDER ALL
 ════════════════════════════════════════════════════════════ */
 function renderAll(){
-  tableLimit = 200;
   const filtered = getFiltered();
   const agg      = aggregate(filtered);
   // ⚡ Filter-sensitive validation — runs only on current filtered set
@@ -4604,7 +4368,6 @@ const CD = ()=>({
 });
 
 function renderCharts(agg){
-  if(window.Chart && Chart.defaults){ try { Chart.defaults.animation = false; } catch(e){} }
   const oprs  = [...new Set(agg.map(r=>r.OPR))].sort();
   const sztps = [...new Set(agg.map(r=>r.SzTp))].sort();
   const pods  = [...new Set(agg.map(r=>r.POD))].sort();
@@ -4639,8 +4402,6 @@ function renderCharts(agg){
 
 /* ── TABLE ── */
 let lastRows = [];
-let tableLimit = 200;
-const TABLE_CHUNK = 200;
 function renderTable(input){
   const rows = Array.isArray(input) ? input : lastRows;
   if(Array.isArray(input)) lastRows = rows;
@@ -4672,8 +4433,7 @@ function renderTable(input){
   document.getElementById('tableCount').textContent=`${sorted.length.toLocaleString()} rows`;
   empty.classList.toggle('show',!sorted.length);
 
-  const shownRows = sorted.slice(0, tableLimit);
-  let tableHtml = shownRows.map(v=>{
+  body.innerHTML = sorted.map(v=>{
     const ckey = String(v.Container||'').trim().toUpperCase().replace(/\s+/g,'');
     const isInv  = !!(v.Container && invalidSet.has(ckey));
     const dupCount = dupMap.get(ckey)||0;
@@ -4707,15 +4467,6 @@ function renderTable(input){
       <td style="text-align:center">${v._rid!=null?`<button type="button" class="btn-row-edit" title="Edit this line item" onclick="openEditFromRid(${v._rid})">✎</button>`:''}</td>
     </tr>`;
   }).join('');
-  if (sorted.length > shownRows.length) {
-    tableHtml += '<tr class="table-more-row"><td colspan="10"><button type="button" id="tableMoreBtn" class="btn-show-more">Show ' + Math.min(TABLE_CHUNK, sorted.length - shownRows.length) + ' more · ' + (sorted.length - shownRows.length) + ' remaining</button></td></tr>';
-  }
-  body.innerHTML = tableHtml;
-  const moreBtn = document.getElementById('tableMoreBtn');
-  if (moreBtn) moreBtn.addEventListener('click', function () {
-    tableLimit += TABLE_CHUNK;
-    renderTable();
-  });
 }
 
 document.querySelectorAll('th[data-col]').forEach(th=>{
@@ -7978,20 +7729,17 @@ window.addEventListener('beforeunload', function(e){
   function restoreChat() {
     loadChatLog();
     if (!chatLog.length) { updateConvoBar(); return; }
-    var html = '';
     chatLog.slice(-40).forEach(function (e) {
       if (e.role === 'user') {
-        html += '<div class="ai-msg user"><div class="bubble">' + esc(e.text).replace(/\n/g, '<br>') + '</div></div>';
+        addMsg('user', esc(e.text).replace(/\n/g, '<br>'));
       } else {
         var mode = e.mode === 'deepseek' ? 'DeepSeek' : 'Local AI';
-        html += '<div class="ai-msg bot"><div class="bubble"><div class="ai-card"><div class="ai-note" style="margin:0 0 5px;font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:1px">' + esc(mode) + (e.title ? ' · ' + esc(e.title) : '') + '</div><div class="ai-note" style="margin:0">' + esc(e.text).replace(/\n/g, '<br>') + '</div></div></div></div>';
+        addMsg('bot', '<div class="ai-card"><div class="ai-note" style="margin:0 0 5px;font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:1px">' + esc(mode) + (e.title ? ' · ' + esc(e.title) : '') + '</div><div class="ai-note" style="margin:0">' + esc(e.text).replace(/\n/g, '<br>') + '</div></div>');
       }
     });
-    if (messages) messages.innerHTML = html;
     welcomed = true;
     dataWelcomed = true;
     updateConvoBar();
-    setTimeout(scrollChat, 30);
   }
   function clearChat() {
     chatLog = [];
@@ -8950,37 +8698,10 @@ window.addEventListener('beforeunload', function(e){
   var opMap = loadMap();       // booking operator → manifest operator
   var tab = 'booking';
   var issueFilter = 'all';
-  var listContentsId = '';
-  var listContentsQuery = '';
-  var listContentsSheet = 0;
-  var listContentsSize = '';
-  var listContentsSort = '';
-  var listContentsRowFilter = '';
-  var listContentsStatusFilter = '';
-  var listContentsStatusFilterLabel = '';
-  var listContentsFilterOpr = '';
-  var listContentsFilterPod = '';
-  var listContentsFilterPol = '';
-  var listContentsFilterType = '';
-  var listContentsFilterWeight = '';
-  var listContentsFilterFe = '';
-  var listContentsSearchAll = false;
-  var listContentsCompact = false;
-  var editingListRow = '';
-  var listUndoDelete = null;
-  var lastSnapshotDiff = null;
-  var listContentsSelected = {};
   var overOnly = false;
-  var sizeOnly = false;
-  var bookingBreakdown = '';
   var bookingFe = 'auto';
   var lastBkgRows = [];
   var lastIssues = [];
-  var lastCheckedLists = [];
-  var lastListedItems = [];
-  var lastMatchedRows = [];
-  var listKpiView = '';
-  var listDetailQuery = '';
   var issueStats = { opr: 0, ctnr: 0, num: 0, size: 0, missing: 0, extra: 0, matched: 0, listed: 0, total: 0, checkedLists: 0 };
   var ignored = {};
 
@@ -9136,7 +8857,7 @@ window.addEventListener('beforeunload', function(e){
     wb.Sheets[sheetName] = XLSX.utils.aoa_to_sheet(matrix);
     return wb;
   }
-  function readWorkbook(file, keepFiles) {
+  function readWorkbook(file) {
     if (isPdfFile(file) || isImageFile(file)) return documentToWorkbook(file);
     return new Promise(function (resolve, reject) {
       if (!HAS_XLSX()) return reject(new Error('The spreadsheet engine (SheetJS) is not available. Check the internet connection and reload the page.'));
@@ -9145,26 +8866,14 @@ window.addEventListener('beforeunload', function(e){
       fr.onload = function (e) {
         try {
           var data = new Uint8Array(e.target.result);
-          resolve(XLSX.read(data, { type: 'array', cellStyles: false, cellHTML: false, cellFormula: false, cellNF: false, sheetStubs: false, bookVBA: false, bookFiles: !!keepFiles }));
+          resolve(XLSX.read(data, { type: 'array' }));
         } catch (err) { reject(err); }
       };
       fr.readAsArrayBuffer(file);
     });
   }
   function sheetRows(ws) {
-    if (!ws || !ws['!ref']) return [];
-    var maxRow = -1, maxCol = -1;
-    Object.keys(ws).forEach(function (k) {
-      if (k.charAt(0) === '!') return;
-      var c = XLSX.utils.decode_cell(k);
-      if (c.r > maxRow) maxRow = c.r;
-      if (c.c > maxCol) maxCol = c.c;
-    });
-    if (maxRow < 0) return [];
-    return XLSX.utils.sheet_to_json(ws, {
-      header: 1, defval: '', raw: true, blankrows: false,
-      range: { s: { r: 0, c: 0 }, e: { r: maxRow, c: maxCol } }
-    });
+    return XLSX.utils.sheet_to_json(ws, { header: 1, defval: '', raw: true, blankrows: false });
   }
 
   /* ── booking parser ──────────────────────────────────────────────── */
@@ -9295,9 +9004,9 @@ window.addEventListener('beforeunload', function(e){
       for (var c = 0; c < r.length; c++) {
         var s = up(r[c]);
         joined += ' ' + s;
-        if (/CNTR|CONTAINER|SERIAL/.test(s)) hasCtr = true;
+        if (/CNTR|CONTAINER/.test(s)) hasCtr = true;
       }
-      if (hasCtr && /(^|\s)(SQ|S\.?NO|NO\.?|R\/N|RN|S\.?N|TYPE|SIZE|SZTP|SZTYP|SZTY|S&T|S&TP|SLOT|CELL|DEPOT|OPR|OPRT|POD|FPD|T\/S|G\.W\.?)(\s|$)/.test(joined)) return i;
+      if (hasCtr && /(^|\s)(SQ|S\.?NO|NO\.?|TYPE|SIZE|SZTP|SLOT|CELL|DEPOT|OPR|POD)(\s|$)/.test(joined)) return i;
     }
     return -1;
   }
@@ -9310,22 +9019,17 @@ window.addEventListener('beforeunload', function(e){
     if (vm) { vessel = vm[1].replace(/\s+/g, ' ').trim(); voyage = vm[2]; }
 
     var hdr = loadingHeaderRow(matrix);
-    var col = { ctr: -1, size: -1, slot: -1, opr: -1, pod: -1, pol: -1, seal: -1, weight: -1, bl: -1, booking: -1, fe: -1 };
+    var col = { ctr: -1, size: -1, slot: -1, opr: -1, pod: -1, pol: -1 };
     if (hdr >= 0) {
       var hr = matrix[hdr] || [];
       for (var c = 0; c < hr.length; c++) {
         var s = up(hr[c]);
-        if (col.ctr < 0 && /CNTR|CONTAINER|SERIAL/.test(s)) col.ctr = c;
-        if (col.size < 0 && /^(TYPE|SIZE|SZ|SZTP|SZTYP|SZTY|S&T|S&TP|S& T)$/.test(s)) col.size = c;
+        if (col.ctr < 0 && /CNTR|CONTAINER/.test(s)) col.ctr = c;
+        if (col.size < 0 && /^(TYPE|SIZE|SZ|SZTP)$/.test(s)) col.size = c;
         if (col.slot < 0 && /^(SLOT|POSITION|BAY|CELL)$/.test(s)) col.slot = c;
-        if (col.opr < 0 && /^(OPR|OPRT|OPERATOR)$/.test(s)) col.opr = c;
-        if (col.pod < 0 && /^(POD|FPD)$/.test(s)) col.pod = c;
-        if (col.pol < 0 && /^(POL|T\/S)$/.test(s)) col.pol = c;
-        if (col.seal < 0 && /^(SEAL|SEALNO|SEAL NO|SEAL NUMBER)$/.test(s)) col.seal = c;
-        if (col.weight < 0 && /^(WEIGHT|WT|WGT|KGS|KILOS|GROSS WEIGHT|G\.W\.?)$/.test(s)) col.weight = c;
-        if (col.bl < 0 && /^(BL|B\/L|BILL|BILL OF LADING)$/.test(s)) col.bl = c;
-        if (col.booking < 0 && /^(BOOKING|BOOKINGNO|BOOKING NO|BOOKING NUMBER)$/.test(s)) col.booking = c;
-        if (col.fe < 0 && /^(EMPTY\/FULL|F\/E|FE|EMPTY|FULL|F\.E\.?|E\/F)$/.test(s)) col.fe = c;
+        if (col.opr < 0 && /^(OPR|OPERATOR)$/.test(s)) col.opr = c;
+        if (col.pod < 0 && /^POD$/.test(s)) col.pod = c;
+        if (col.pol < 0 && /^POL$/.test(s)) col.pol = c;
       }
     }
     if (col.ctr < 0) {
@@ -9357,31 +9061,12 @@ window.addEventListener('beforeunload', function(e){
         slot: slot,
         opr: col.opr >= 0 ? up(row[col.opr]) : '',
         pod: col.pod >= 0 ? up(row[col.pod]) : '',
-        pol: col.pol >= 0 ? up(row[col.pol]) : '',
-        seal: col.seal >= 0 ? up(row[col.seal]) : '',
-        weight: col.weight >= 0 && row[col.weight] != null ? String(row[col.weight]).trim() : '',
-        bl: col.bl >= 0 ? up(row[col.bl]) : '',
-        booking: col.booking >= 0 ? up(row[col.booking]) : '',
-        fe: col.fe >= 0 ? up(row[col.fe]) : ''
+        pol: col.pol >= 0 ? up(row[col.pol]) : ''
       });
-    }
-    if (!opr) {
-      var itemOps = {};
-      items.forEach(function (it) { if (it.opr) itemOps[it.opr] = 1; });
-      var itemOpKeys = Object.keys(itemOps);
-      if (itemOpKeys.length === 1) opr = itemOpKeys[0];
-    }
-    var sourceHeaders = hdr >= 0 ? (matrix[hdr] || []).map(function (v) { return v == null ? '' : String(v).trim(); }) : [];
-    var sourceRows = [];
-    for (var sr = (hdr >= 0 ? hdr + 1 : 0); sr < matrix.length; sr++) {
-      var srow = matrix[sr] || [];
-      if (!srow.some(function (v) { return String(v == null ? '' : v).trim(); })) continue;
-      sourceRows.push(sourceHeaders.map(function (_, ci) { return srow[ci] == null ? '' : String(srow[ci]).trim(); }));
     }
     return {
       id: uid('ll'), file: fileName || '', sheet: sheetName || '', opr: opr, autoOpr: opr,
-      vessel: vessel, voyage: voyage, items: items,
-      sourceHeaders: sourceHeaders, sourceRows: sourceRows
+      vessel: vessel, voyage: voyage, items: items
     };
   }
   function mergeLoadingSheets(sheets, fileName, opr) {
@@ -9395,7 +9080,7 @@ window.addEventListener('beforeunload', function(e){
           if (!prev.slot && it.slot) prev.slot = it.slot;
           return;
         }
-        var copy = { ctnr: it.ctnr, size: it.size, slot: it.slot, opr: it.opr || '', pod: it.pod || '', pol: it.pol || '', seal: it.seal || '', weight: it.weight || '', bl: it.bl || '', booking: it.booking || '', fe: it.fe || '' };
+        var copy = { ctnr: it.ctnr, size: it.size, slot: it.slot, opr: it.opr || '', pod: it.pod || '', pol: it.pol || '' };
         seen[key] = copy;
         items.push(copy);
       });
@@ -9409,32 +9094,8 @@ window.addEventListener('beforeunload', function(e){
       opr: opr, autoOpr: opr,
       vessel: withVessel ? withVessel.vessel : '',
       voyage: withVessel ? withVessel.voyage : '',
-      items: items,
-      tables: sheets.map(function (s) {
-        return { sheet: s.sheet, headers: s.sourceHeaders || [], rows: s.sourceRows || [] };
-      }).filter(function (t) { return t.headers.length; })
+      items: items
     };
-  }
-  function workbookActiveSheet(wb) {
-    if (!wb) return '';
-    try {
-      if (wb.Workbook && wb.Workbook.Views && wb.Workbook.Views[0] && wb.Workbook.Views[0].activeTab != null) {
-        var vt = parseInt(wb.Workbook.Views[0].activeTab, 10);
-        if (!isNaN(vt) && wb.SheetNames && wb.SheetNames[vt]) return wb.SheetNames[vt];
-      }
-    } catch (e) {}
-    try {
-      var f = wb.files && wb.files['xl/workbook.xml'];
-      if (!f || !f.content) return '';
-      var c = f.content, xml = '';
-      if (typeof c === 'string') xml = c;
-      else if (typeof TextDecoder !== 'undefined') xml = new TextDecoder('utf-8').decode(c instanceof Uint8Array ? c : new Uint8Array(c));
-      else xml = Array.prototype.map.call(c, function (b) { return String.fromCharCode(b); }).join('');
-      var m = xml.match(/activeTab\s*=\s*["'](\d+)["']/);
-      var idx = m ? parseInt(m[1], 10) : 0;
-      if (!isNaN(idx) && wb.SheetNames && wb.SheetNames[idx]) return wb.SheetNames[idx];
-    } catch (e) {}
-    return '';
   }
   function parseLoadingWorkbook(wb, fileName) {
     var known = manifestOps(), sheets = [];
@@ -9451,12 +9112,7 @@ window.addEventListener('beforeunload', function(e){
     var opSet = {};
     sheets.forEach(function (s) { if (s.opr) opSet[s.opr] = 1; });
     var ops = Object.keys(opSet);
-    var activeName = workbookActiveSheet(wb);
-    function mark(ls) {
-      if (activeName && ls && ls.tables && ls.tables.some(function (t) { return t.sheet === activeName; })) ls.activeSheet = activeName;
-      return ls;
-    }
-    if (ops.length <= 1) return [mark(mergeLoadingSheets(sheets, fileName, ops[0] || ''))];
+    if (ops.length <= 1) return [mergeLoadingSheets(sheets, fileName, ops[0] || '')];
 
     // Only a genuinely multi-operator workbook is split per operator.
     var groups = {};
@@ -9465,7 +9121,7 @@ window.addEventListener('beforeunload', function(e){
       (groups[k] || (groups[k] = [])).push(s);
     });
     return Object.keys(groups).map(function (k) {
-      return mark(mergeLoadingSheets(groups[k], fileName, k));
+      return mergeLoadingSheets(groups[k], fileName, k);
     });
   }
 
@@ -9660,9 +9316,6 @@ window.addEventListener('beforeunload', function(e){
     var rs = filteredRows();
     var oprFilter = activeOprFilter();
     lastIssues = [];
-    lastCheckedLists = [];
-    lastListedItems = [];
-    lastMatchedRows = [];
     issueStats = { opr: 0, ctnr: 0, num: 0, size: 0, missing: 0, extra: 0, matched: 0, listed: 0, total: 0, checkedLists: 0 };
     if (!lists.length) return [];
 
@@ -9682,26 +9335,14 @@ window.addEventListener('beforeunload', function(e){
       return !oprFilter.length || oprFilter.indexOf(up(l.opr)) >= 0;
     });
     issueStats.checkedLists = activeLists.length;
-    lastCheckedLists = activeLists;
 
-    var listedCtnrs = {}, listedItems = [];
+    var listedCtnrs = {};
     activeLists.forEach(function (l) {
       l.items.forEach(function (item) {
-        if (!itemInScope(item, l, oprFilter)) return;
-        var rec = listedCtnrs[item.ctnr];
-        if (!rec) {
-          rec = listedCtnrs[item.ctnr] = {
-            ctnr: item.ctnr, opr: item.opr || l.opr || '', size: item.size || '', slot: item.slot || '',
-            pol: item.pol || '', pod: item.pod || '', fe: item.fe || '', sources: []
-          };
-          listedItems.push(rec);
-        }
-        var src = l.file + (l.sheet ? ' · ' + l.sheet : '');
-        if (rec.sources.indexOf(src) < 0) rec.sources.push(src);
+        if (itemInScope(item, l, oprFilter)) listedCtnrs[item.ctnr] = 1;
       });
     });
-    issueStats.listed = listedItems.length;
-    lastListedItems = listedItems;
+    issueStats.listed = Object.keys(listedCtnrs).length;
 
     var seen = {};
     function push(issue) {
@@ -9714,7 +9355,6 @@ window.addEventListener('beforeunload', function(e){
     }
     var matchedRid = {};
     var exactMatched = {};
-    var matchedSource = {};
 
     /* ── slot-aware lists (one Cell/Slot per line) ──────────────────
        A loading list is scoped to the operator in its file name. Rows
@@ -9765,7 +9405,6 @@ window.addEventListener('beforeunload', function(e){
         cands.forEach(function (m) { if (up(m.Container) === item.ctnr) same = m; });
         if (same) {
           matchedRid[same._rid] = 1;
-          matchedSource[same._rid] = matchedSource[same._rid] || (l.file + (l.sheet ? ' · ' + l.sheet : ''));
           exactMatched[item.ctnr] = 1;
           var a = sizeClass(item.size), b = sizeClass(sztpOf(same));
           if (a && b && a !== b) {
@@ -9827,7 +9466,6 @@ window.addEventListener('beforeunload', function(e){
         exactMatched[c] = 1;
         listIndex[c].forEach(function (entry) {
           var l = entry.list, item = entry.item;
-          matchedSource[row._rid] = matchedSource[row._rid] || (l.sheet || l.file || '');
           if (l.opr && oprOf(row) && oprOf(row) !== l.opr) {
             push({
               type: 'opr', rid: row._rid, ctnr: c, slot: slotOf(row), pod: podOf(row),
@@ -9845,8 +9483,8 @@ window.addEventListener('beforeunload', function(e){
       });
     });
 
-    // 2. Manifest numbers not on the list: near-match proposal or missing
-    var byPrefix = {}, bySerial = {};
+    // 2. Manifest numbers not on the list → near-match proposal or missing
+    var byPrefix = {};
     containerLists.forEach(function (l) {
       l.items.forEach(function (item) {
         if (!itemInScope(item, l, oprFilter)) return;
@@ -9854,68 +9492,32 @@ window.addEventListener('beforeunload', function(e){
         (byPrefix[p] || (byPrefix[p] = [])).push({ list: l, item: item });
       });
     });
-    // Serial lookup ignores the operator filter: a wrong prefix can map to a
-    // different operator's loading list. It only uses non-slot lists.
-    lists.filter(function (l) { return slotLists.indexOf(l) < 0; }).forEach(function (l) {
-      l.items.forEach(function (item) {
-        var serial = item.ctnr.slice(-7);
-        (bySerial[serial] || (bySerial[serial] = [])).push({ list: l, item: item });
-      });
-    });
     var usedProposal = {};
-    var allExact = {};
-    lists.forEach(function (l) {
-      l.items.forEach(function (item) { allExact[item.ctnr] = 1; });
-    });
     rs.forEach(function (row) {
       var c = ctnrOf(row);
-      if (!c || listIndex[c] || allExact[c]) return;
+      if (!c || listIndex[c]) return;
       var o = oprOf(row);
-      var best = null, bestD = 99, serialFix = false;
-      if (covered[o]) {
-        var pool = byPrefix[c.slice(0, 4)] || [];
-        for (var i = 0; i < pool.length; i++) {
-          var e = pool[i];
-          if (exactMatched[e.item.ctnr] || usedProposal[e.item.ctnr]) continue;
-          if (e.list.opr && o && e.list.opr !== o) continue;
-          var a = sizeClass(e.item.size), b = sizeClass(sztpOf(row));
-          if (a && b && a !== b) continue;
-          var d = lev(c, e.item.ctnr);
-          if (d < 1 || d > 2) continue;
-          if (d < bestD) { bestD = d; best = e; }
-        }
-      }
-      // Same 7-digit serial (the prefix may be the wrong part) is a safe proposal
-      // even when the list operator is mapped differently from the manifest row.
-      if (!best) {
-        var serialPool = bySerial[c.slice(-7)] || [];
-        var candidates = serialPool.filter(function (e) {
-          if (e.item.ctnr === c) return false;
-          if (exactMatched[e.item.ctnr] || usedProposal[e.item.ctnr]) return false;
-          var a = sizeClass(e.item.size), b = sizeClass(sztpOf(row));
-          return !(a && b && a !== b);
-        });
-        if (candidates.length) {
-          candidates.sort(function (x, y) {
-            var xs = x.list.opr && o && x.list.opr === o ? 0 : 1;
-            var ys = y.list.opr && o && y.list.opr === o ? 0 : 1;
-            return xs - ys || lev(c, x.item.ctnr) - lev(c, y.item.ctnr);
-          });
-          best = candidates[0];
-          bestD = lev(c, best.item.ctnr);
-          serialFix = true;
-        }
+      if (!covered[o]) return;
+      var pool = byPrefix[c.slice(0, 4)] || [];
+      var best = null, bestD = 99;
+      for (var i = 0; i < pool.length; i++) {
+        var e = pool[i];
+        if (exactMatched[e.item.ctnr] || usedProposal[e.item.ctnr]) continue;
+        if (e.list.opr && o && e.list.opr !== o) continue;
+        var a = sizeClass(e.item.size), b = sizeClass(sztpOf(row));
+        if (a && b && a !== b) continue;
+        var d = lev(c, e.item.ctnr);
+        if (d < 1 || d > 2) continue;
+        if (d < bestD) { bestD = d; best = e; }
       }
       if (best) {
         usedProposal[best.item.ctnr] = 1;
         push({
           type: 'num', rid: row._rid, ctnr: c, slot: slotOf(row), pod: podOf(row),
           manifest: c, proposed: best.item.ctnr, listOpr: best.list.opr,
-          listName: best.list.sheet || best.list.file, dist: bestD,
-          serialFix: serialFix, changeOpr: !serialFix,
-          reason: serialFix ? 'Same 7-digit serial; loading list prefix is ' + best.item.ctnr.slice(0, 4) : ''
+          listName: best.list.sheet || best.list.file, dist: bestD
         });
-      } else if (covered[o]) {
+      } else {
         push({
           type: 'missing', rid: row._rid, ctnr: c, slot: slotOf(row), pod: podOf(row),
           manifest: oprOf(row), listOpr: o, listName: ''
@@ -9937,14 +9539,9 @@ window.addEventListener('beforeunload', function(e){
       });
     });
 
-    var issueRids = {};
-    lastIssues.forEach(function (i) { if (i.rid != null) issueRids[String(i.rid)] = 1; });
-    lastMatchedRows = rs.filter(function (r) {
-      return matchedRid[r._rid] && !issueRids[String(r._rid)];
-    }).map(function (r) {
-      return { row: r, source: matchedSource[r._rid] || '' };
-    });
-    issueStats.matched = lastMatchedRows.length;
+    issueStats.matched = Object.keys(matchedRid).filter(function (rid) {
+      return !lastIssues.some(function (i) { return String(i.rid) === String(rid); });
+    }).length;
     var pr = { opr: 0, ctnr: 1, num: 2, size: 3, missing: 4, extra: 5 };
     lastIssues.sort(function (a, b) {
       return (pr[a.type] - pr[b.type]) || String(a.ctnr).localeCompare(String(b.ctnr));
@@ -9996,7 +9593,7 @@ window.addEventListener('beforeunload', function(e){
     var detected = l.autoOpr && ops.indexOf(l.autoOpr) < 0
       ? '<span class="meta" style="color:#fcd34d">listed for ' + esc(l.autoOpr) + '</span>' : '';
     var warn = !l.opr ? ' warn' : '';
-    return '<div class="rc-chip' + warn + (off ? ' ignored' : '') + '" data-open-list="' + esc(l.id) + '"><span class="dot"></span>' +
+    return '<div class="rc-chip' + warn + (off ? ' ignored' : '') + '"><span class="dot"></span>' +
       '<span class="nm" title="' + esc(l.file + ' — ' + (l.sheets || [l.sheet]).join(', ')) + '">📋 ' + esc(l.file) + (l.sheet ? ' · ' + esc(l.sheet) : '') + '</span>' +
       '<span class="meta">' + fmt(l.items.length) + ' boxes' + (l.vessel ? ' · ' + esc(l.vessel) + (l.voyage ? ' ' + esc(l.voyage) : '') : '') + '</span>' +
       detected +
@@ -10008,664 +9605,6 @@ window.addEventListener('beforeunload', function(e){
     var el = $('rcChips');
     if (!el) return;
     el.innerHTML = chipBooking() + lists.map(chipList).join('');
-  }
-  function openListContents(id) {
-    if (!id) return;
-    var found = null;
-    lists.forEach(function (l) { if (l.id === id) found = l; });
-    if (!found) return;
-    listContentsId = id;
-    listContentsQuery = '';
-    listContentsSheet = 0;
-    if (found.activeSheet && found.tables) {
-      found.tables.forEach(function (t, i) { if (t.sheet === found.activeSheet) listContentsSheet = i; });
-    }
-    listContentsSize = '';
-    listContentsSort = '';
-    listContentsRowFilter = '';
-    listContentsStatusFilter = '';
-    listContentsStatusFilterLabel = '';
-    listContentsFilterOpr = '';
-    listContentsFilterPod = '';
-    listContentsFilterPol = '';
-    listContentsFilterType = '';
-    listContentsFilterWeight = '';
-    listContentsFilterFe = '';
-    listContentsSearchAll = false;
-    listContentsSelected = {};
-    editingListRow = '';
-    listUndoDelete = null;
-    lastSnapshotDiff = null;
-    if ($('rcListAddForm')) $('rcListAddForm').hidden = true;
-    if ($('rcListAddSave')) $('rcListAddSave').textContent = 'Add to list';
-    tab = 'lists';
-    renderTabs();
-    renderLists();
-    renderListContents(true);
-    var panel = $('rcListContents');
-    if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-  function listContainerIndex(headers, rows) {
-    for (var i = 0; i < headers.length; i++) if (/CONTAINER|CNTR|SERIAL/i.test(headers[i] || '')) return i;
-    for (var ci = 0; ci < headers.length; ci++) {
-      for (var r = 0; r < Math.min(rows.length, 80); r++) {
-        if (/^[A-Z]{4}\d{6,7}$/.test(String(rows[r][ci] || '').trim().toUpperCase())) return ci;
-      }
-    }
-    return -1;
-  }
-  function listSizeIndex(headers, rows) {
-    for (var i = 0; i < headers.length; i++) if (/^(SZTYP|SIZE|TYPE|SZ|SZTY|S&T|S&TP|S& T)$/i.test(headers[i] || '')) return i;
-    for (var ci = 0; ci < headers.length; ci++) {
-      for (var r = 0; r < Math.min(rows.length, 80); r++) {
-        var sv = up(rows[r][ci]).replace(/[^A-Z0-9]/g, '');
-        if (sv.length >= 3 && sv.length <= 4 && /[A-Z]/.test(sv) && sizeClass(sv)) return ci;
-      }
-    }
-    return -1;
-  }
-  function cloneData(v) { try { return v == null ? v : JSON.parse(JSON.stringify(v)); } catch (e) { return v; } }
-  function manualFieldMap() {
-    return [
-      { re: /CONTAINER|CNTR|SERIAL/i, label: 'CONTAINER', id: 'rcAddCtnr', key: 'ctnr' },
-      { re: /SZTYP|SIZE|TYPE|SZ|SZTY|S&T/i, label: 'SZTYP', id: 'rcAddSize', key: 'size' },
-      { re: /OPRT|OPERATOR|OPR/i, label: 'OPRT', id: 'rcAddOpr', key: 'opr' },
-      { re: /^(POL|T\/S)$/i, label: 'POL', id: 'rcAddPol', key: 'pol' },
-      { re: /^(POD|FPD)$/i, label: 'POD', id: 'rcAddPod', key: 'pod' },
-      { re: /SLOT|POSITION|CELL/i, label: 'SLOT', id: 'rcAddSlot', key: 'slot' },
-      { re: /SEAL/i, label: 'SEAL', id: 'rcAddSeal', key: 'seal' },
-      { re: /WGT|WEIGHT|KGS|KILOS|GROSS|G\.W\.?/i, label: 'WEIGHT', id: 'rcAddWeight', key: 'weight' },
-      { re: /EMPTY\/FULL|F\/E|FE|F\.E\.?|E\/F|EMPTY|FULL/i, label: 'F/E', id: 'rcAddFe', key: 'fe' },
-      { re: /BOOKING/i, label: 'BOOKING', id: 'rcAddBooking', key: 'booking' },
-      { re: /^(BL|B\/L|BILL)/i, label: 'BL', id: 'rcAddBl', key: 'bl' }
-    ];
-  }
-  function manualValues() {
-    var v = {
-      ctnr: up(($('rcAddCtnr') || {}).value || '').replace(/\s+/g, ''),
-      size: up(($('rcAddSize') || {}).value || '').trim(),
-      opr: up(($('rcAddOpr') || {}).value || '').trim(),
-      pol: up(($('rcAddPol') || {}).value || '').trim(),
-      pod: up(($('rcAddPod') || {}).value || '').trim(),
-      slot: up(($('rcAddSlot') || {}).value || '').trim(),
-      seal: up(($('rcAddSeal') || {}).value || '').trim(),
-      weight: (($('rcAddWeight') || {}).value || '').trim(),
-      fe: up(($('rcAddFe') || {}).value || '').trim(),
-      booking: up(($('rcAddBooking') || {}).value || '').trim(),
-      bl: up(($('rcAddBl') || {}).value || '').trim()
-    };
-    return v;
-  }
-  function resetManualForm() {
-    manualFieldMap().forEach(function (f) { var el = $(f.id); if (el) el.value = ''; });
-    var w = $('rcListAddWarnings'); if (w) { w.hidden = true; w.textContent = ''; }
-    editingListRow = '';
-    if ($('rcListAddSave')) $('rcListAddSave').textContent = 'Add to list';
-    if ($('rcListAddForm')) $('rcListAddForm').hidden = true;
-  }
-  function findHeaderCol(headers, re) {
-    for (var i = 0; i < headers.length; i++) if (re.test(headers[i] || '')) return i;
-    return -1;
-  }
-  function addManualListEntry() {
-    var l = null;
-    lists.forEach(function (x) { if (x.id === listContentsId) l = x; });
-    if (!l) return;
-    var vals = manualValues();
-    if (!vals.ctnr) { toast('Enter a container number first.'); if ($('rcAddCtnr')) $('rcAddCtnr').focus(); return; }
-    var edit = null;
-    if (editingListRow) {
-      var ep = editingListRow.split('|');
-      if (ep.length === 2) edit = { sheet: parseInt(ep[0], 10), row: parseInt(ep[1], 10) };
-    }
-    if (!l.tables || !l.tables.length) {
-      l.tables = [{ sheet: l.sheet || 'List', headers: ['Container', 'Operator', 'Size', 'F/E', 'POL', 'POD', 'Slot', 'Seal', 'Weight', 'Booking', 'BL'], rows: (l.items || []).map(function (it) { return [it.ctnr, it.opr, it.size, it.fe, it.pol, it.pod, it.slot, it.seal, it.weight, it.booking, it.bl]; }) }];
-    }
-    if (listContentsSheet < 0 || listContentsSheet >= l.tables.length) listContentsSheet = 0;
-    var table = l.tables[listContentsSheet];
-    var headers = (table.headers || []).slice();
-    var rows = (table.rows || []).slice();
-    var fields = manualFieldMap();
-    function ensureColumns() {
-      fields.forEach(function (f) {
-        if (findHeaderCol(headers, f.re) >= 0) return;
-        if (!vals[f.key]) return;
-        headers.push(f.label);
-        rows.forEach(function (r) { while (r.length < headers.length) r.push(''); });
-      });
-    }
-    ensureColumns();
-    var row = edit ? (rows[edit.row] || []).slice() : [];
-    while (row.length < headers.length) row.push('');
-    var oldCtnr = edit && rows[edit.row] ? String(rows[edit.row][findHeaderCol(headers, /CONTAINER|CNTR|SERIAL/i)] || '').trim() : '';
-    fields.forEach(function (f) { var ci = findHeaderCol(headers, f.re); if (ci >= 0) row[ci] = vals[f.key]; });
-    var runRe = /^(R\/N|RN|SQ|S\.?\s*NO\.?|NO\.?)$/i;
-    var runCol = findHeaderCol(headers, runRe);
-    if (!edit && runCol >= 0) {
-      var maxRun = 0;
-      rows.forEach(function (r) { var n = parseInt(String((r || [])[runCol] || '').replace(/[^0-9]/g, ''), 10); if (!isNaN(n) && n > maxRun) maxRun = n; });
-      row[runCol] = String(maxRun + 1);
-    }
-    var warnings = [];
-    if (!/^[A-Z]{4}\d{7}$/.test(vals.ctnr)) warnings.push('Container format is not 4 letters + 7 digits.');
-    else if (typeof isValidISO6346 === 'function' && !isValidISO6346(vals.ctnr)) warnings.push('ISO 6346 check digit is invalid.');
-    if (!vals.size) warnings.push('Size/type is missing.');
-    else if (!sizeClass(vals.size)) warnings.push('Size/type is not recognized as 20′/40′.');
-    if (!vals.opr) warnings.push('Operator is missing.');
-    var dup = false;
-    rows.forEach(function (r, rj) {
-      if (edit && rj === edit.row) return;
-      var ci = findHeaderCol(headers, /CONTAINER|CNTR|SERIAL/i);
-      if (ci >= 0 && up(r[ci]) === vals.ctnr) dup = true;
-    });
-    if (dup) warnings.push('This container already exists on this sheet.');
-    var warningEl = $('rcListAddWarnings');
-    if (warningEl) { warningEl.hidden = !warnings.length; warningEl.textContent = warnings.join(' '); }
-    table.headers = headers;
-    if (edit) {
-      rows[edit.row] = row;
-      table.rows = rows;
-      l.items = l.items || [];
-      var it = null;
-      l.items.forEach(function (x) { if (!it && x.manual && up(x.ctnr) === up(oldCtnr)) it = x; });
-      if (!it) l.items.push({ manual: true });
-      it.manual = true; it.ctnr = vals.ctnr; it.size = vals.size; it.opr = vals.opr; it.pol = vals.pol; it.pod = vals.pod; it.slot = vals.slot; it.seal = vals.seal; it.weight = vals.weight; it.fe = vals.fe; it.booking = vals.booking; it.bl = vals.bl;
-    } else {
-      var manualIndex = rows.length;
-      table.rows = rows.concat([row]);
-      table.manualRows = (table.manualRows || []).concat([manualIndex]);
-      l.items = l.items || [];
-      l.items.push({ ctnr: vals.ctnr, size: vals.size, slot: vals.slot, opr: vals.opr, pod: vals.pod, pol: vals.pol, seal: vals.seal, weight: vals.weight, bl: vals.bl, booking: vals.booking, fe: vals.fe, manual: true, manualSheet: listContentsSheet, manualRow: manualIndex });
-    }
-    if (!l.opr && vals.opr) l.opr = vals.opr;
-    listContentsQuery = ''; listContentsSize = ''; listContentsRowFilter = ''; listContentsFilterOpr = ''; listContentsFilterPod = ''; listContentsFilterPol = ''; listContentsFilterType = ''; listContentsFilterWeight = ''; listContentsFilterFe = ''; listContentsSearchAll = false;
-    if ($('rcListSearch')) $('rcListSearch').value = '';
-    persistRecon();
-    resetManualForm();
-    renderLists();
-    renderListContents(false);
-    toast((edit ? 'Updated ' : 'Added ') + vals.ctnr + (warnings.length ? ' — ' + warnings[0] : ''));
-  }
-  function startEditManualRow(key) {
-    var l = null; lists.forEach(function (x) { if (x.id === listContentsId) l = x; });
-    if (!l) return;
-    var p = String(key || '').split('|'); if (p.length !== 2) return;
-    var si = parseInt(p[0], 10), ri = parseInt(p[1], 10), t = l.tables && l.tables[si];
-    if (!t || !t.rows || !t.rows[ri]) return;
-    listContentsSheet = si;
-    var headers = t.headers || [], row = t.rows[ri] || [];
-    editingListRow = si + '|' + ri;
-    manualFieldMap().forEach(function (f) {
-      var ci = findHeaderCol(headers, f.re), el = $(f.id);
-      if (el) el.value = ci >= 0 && row[ci] != null ? String(row[ci]) : '';
-    });
-    if ($('rcListAddWarnings')) { $('rcListAddWarnings').hidden = true; $('rcListAddWarnings').textContent = ''; }
-    if ($('rcListAddForm')) $('rcListAddForm').hidden = false;
-    if ($('rcListAddSave')) $('rcListAddSave').textContent = 'Save changes';
-    renderListContents(false);
-    if ($('rcListAddForm')) $('rcListAddForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    if ($('rcAddCtnr')) $('rcAddCtnr').focus();
-  }
-  function deleteManualRows(keys) {
-    var l = null; lists.forEach(function (x) { if (x.id === listContentsId) l = x; });
-    if (!l || !keys.length) return;
-    listUndoDelete = { listId: l.id, tables: cloneData(l.tables), items: cloneData(l.items), ts: Date.now() };
-    var bySheet = {};
-    keys.forEach(function (k) {
-      var p = String(k).split('|'); if (p.length !== 2) return;
-      var si = parseInt(p[0], 10), ri = parseInt(p[1], 10);
-      var tt = l.tables && l.tables[si]; if (!tt || (tt.manualRows || []).indexOf(ri) < 0) return;
-      (bySheet[si] || (bySheet[si] = {}))[ri] = 1;
-    });
-    Object.keys(bySheet).forEach(function (sk) {
-      var t = l.tables[parseInt(sk, 10)]; if (!t) return;
-      var del = bySheet[sk], map = {}, next = 0, dropped = {};
-      var oldRows = t.rows || [];
-      var oldCtnrCol = findHeaderCol(t.headers || [], /CONTAINER|CNTR|SERIAL/i);
-      oldRows.forEach(function (r, i) {
-        if (del[i]) { if (oldCtnrCol >= 0) dropped[up(r[oldCtnrCol])] = 1; return; }
-        map[i] = next++;
-      });
-      t.rows = oldRows.filter(function (r, i) { return !del[i]; });
-      t.manualRows = (t.manualRows || []).map(function (i) { return map[i]; }).filter(function (i) { return i != null; });
-      t.verifiedRows = (t.verifiedRows || []).map(function (i) { return map[i]; }).filter(function (i) { return i != null; });
-      l.items = (l.items || []).filter(function (it) { return !(it.manual && dropped[up(it.ctnr)]); });
-    });
-    listContentsSelected = {};
-    if (editingListRow) editingListRow = '';
-    persistRecon();
-    renderLists();
-    renderListContents(false);
-    toast('Deleted ' + keys.length + ' manual ' + (keys.length === 1 ? 'row' : 'rows') + '. Undo is available.');
-  }
-  function undoManualDelete() {
-    if (!listUndoDelete) return;
-    var l = null; lists.forEach(function (x) { if (x.id === listUndoDelete.listId) l = x; });
-    if (!l) { listUndoDelete = null; return; }
-    l.tables = listUndoDelete.tables; l.items = listUndoDelete.items;
-    listUndoDelete = null; listContentsSelected = {};
-    persistRecon(); renderLists(); renderListContents(false); toast('Manual deletion undone.');
-  }
-  function setVerifiedForKeys(keys, value) {
-    var l = null; lists.forEach(function (x) { if (x.id === listContentsId) l = x; });
-    if (!l || !keys.length) return;
-    keys.forEach(function (k) {
-      var p = String(k).split('|'); if (p.length !== 2) return;
-      var t = l.tables && l.tables[parseInt(p[0], 10)], ri = parseInt(p[1], 10);
-      if (!t) return;
-      t.verifiedRows = t.verifiedRows || [];
-      var at = t.verifiedRows.indexOf(ri);
-      if (value && at < 0) t.verifiedRows.push(ri);
-      if (!value && at >= 0) t.verifiedRows.splice(at, 1);
-      if (t.verifiedRows.length > 1) t.verifiedRows.sort(function (a, b) { return a - b; });
-    });
-    persistRecon(); renderListContents(false);
-  }
-  function currentList() {
-    var l = null; lists.forEach(function (x) { if (x.id === listContentsId) l = x; }); return l;
-  }
-  function saveListSnapshot() {
-    var l = currentList(); if (!l) return;
-    var name = prompt('Snapshot name', 'Snapshot ' + new Date().toLocaleTimeString());
-    if (name === null) return;
-    l.snapshots = l.snapshots || [];
-    l.snapshots.push({ id: 'snap' + Date.now(), name: String(name || 'Snapshot').trim() || 'Snapshot', ts: Date.now(), tables: cloneData(l.tables), items: cloneData(l.items) });
-    persistRecon(); renderListContents(false);
-    toast('Snapshot saved (' + l.snapshots.length + ').');
-  }
-  function compareListSnapshot() {
-    var l = currentList(); if (!l) return;
-    if (!l.snapshots || !l.snapshots.length) { alert('No snapshot saved for this list yet. Save a snapshot first.'); return; }
-    var snap = l.snapshots[l.snapshots.length - 1];
-    var oldItems = snap.items || [], curItems = l.items || [];
-    function byCtnr(items) { var m = {}; items.forEach(function (it) { if (it && it.ctnr) m[up(it.ctnr)] = it; }); return m; }
-    var om = byCtnr(oldItems), cm = byCtnr(curItems);
-    var fields = ['size', 'opr', 'slot', 'pod', 'pol', 'seal', 'weight', 'booking', 'bl', 'fe'];
-    var diff = [];
-    Object.keys(cm).forEach(function (c) {
-      if (!om[c]) { diff.push({ change: 'Added', ctnr: c, field: '', before: '—', after: 'present' }); return; }
-      fields.forEach(function (f) {
-        var a = String(om[c][f] == null ? '' : om[c][f]), b = String(cm[c][f] == null ? '' : cm[c][f]);
-        if (a !== b) diff.push({ change: 'Changed', ctnr: c, field: f, before: a || '—', after: b || '—' });
-      });
-    });
-    Object.keys(om).forEach(function (c) { if (!cm[c]) diff.push({ change: 'Removed', ctnr: c, field: '', before: 'present', after: '—' }); });
-    lastSnapshotDiff = { name: snap.name, ts: snap.ts, rows: diff };
-    listKpiView = 'snapshot'; listDetailQuery = '';
-    renderLists();
-    if ($('rcListDetail')) $('rcListDetail').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-  function cleanSheetName(n) {
-    return String(n || 'Sheet').replace(/[\\/*?:\[\]]/g, '_').slice(0, 31) || 'Sheet';
-  }
-  function exportUpdatedList() {
-    if (!HAS_XLSX()) { alert('Spreadsheet export is not available.'); return; }
-    var l = currentList(); if (!l) return;
-    var scope = ($('rcListExportScope') || {}).value || 'all';
-    var wb = XLSX.utils.book_new(), added = 0;
-    (l.tables || []).forEach(function (t, si) {
-      if (scope === 'sheet' && si !== listContentsSheet) return;
-      var indices = [];
-      (t.rows || []).forEach(function (r, ri) {
-        var manual = (t.manualRows || []).indexOf(ri) >= 0;
-        if (scope === 'all' || scope === 'sheet') indices.push(ri);
-        else if (scope === 'selected' && listContentsSelected[si + '|' + ri]) indices.push(ri);
-        else if (scope === 'manual' && manual) indices.push(ri);
-      });
-      if (!indices.length) return;
-      var headers = (t.headers || []).slice();
-      var aoa = [headers].concat(indices.map(function (ri) { var row = (t.rows[ri] || []).slice(); while (row.length < headers.length) row.push(''); return row; }));
-      var ws = XLSX.utils.aoa_to_sheet(aoa);
-      ws['!cols'] = headers.map(function (h) { return { wch: Math.max(9, Math.min(28, String(h || '').length + 3)) }; });
-      indices.forEach(function (ri, oi) {
-        var isManual = (t.manualRows || []).indexOf(ri) >= 0, isVerified = (t.verifiedRows || []).indexOf(ri) >= 0;
-        if (!isManual && !isVerified) return;
-        for (var ci = 0; ci < headers.length; ci++) {
-          var cell = ws[XLSX.utils.encode_cell({ r: oi + 1, c: ci })];
-          if (!cell) continue;
-          cell.s = isManual
-            ? { fill: { patternType: 'solid', fgColor: { rgb: 'FFC7CE' } }, font: { color: { rgb: '9C0006' } } }
-            : { fill: { patternType: 'solid', fgColor: { rgb: 'C6EFCE' } }, font: { color: { rgb: '006100' } } };
-        }
-      });
-      var base = cleanSheetName(t.sheet || 'Sheet ' + (si + 1)), name = base, n = 2;
-      while (wb.SheetNames.indexOf(name) >= 0) { name = cleanSheetName(base.slice(0, 28) + '_' + (n++)); }
-      XLSX.utils.book_append_sheet(wb, ws, name); added++;
-    });
-    if (!added) { alert('No rows match the selected export. Select containers first.'); return; }
-    XLSX.writeFile(wb, 'loading_list_updated_' + new Date().toISOString().slice(0, 10) + '.xlsx');
-    toast('Exported loading list.');
-  }
-  function exportListChecksReport() {
-    if (!HAS_XLSX()) { alert('Spreadsheet export is not available.'); return; }
-    var wb = XLSX.utils.book_new();
-    var labels = { opr: 'Operator mismatch', ctnr: 'Container mismatch', num: 'Number mismatch', size: 'Size mismatch', missing: 'Not on list', extra: 'List only' };
-    var issues = lastIssues.map(function (i) { return { Type: labels[i.type] || i.type, Container: i.ctnr || '', Slot: i.slot || '', POD: i.pod || '', Manifest: i.manifest || '', 'Loading list': i.listName || i.listOpr || '', Proposed: i.proposed || '', Reason: i.reason || '' }; });
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(issues.length ? issues : [{ Note: 'No loading-list issues' }]), 'Issues');
-    var lists = lastCheckedLists.map(function (l) {
-      return { File: l.file || '', Sheet: l.sheet || '', Operator: l.opr || '', Items: (l.items || []).length, 'In scope': (l.items || []).filter(function (it) { return itemInScope(it, l, activeOprFilter()); }).length, Manual: (l.tables || []).reduce(function (n, t) { return n + (t.manualRows || []).length; }, 0), Verified: (l.tables || []).reduce(function (n, t) { return n + (t.verifiedRows || []).length; }, 0), Snapshots: (l.snapshots || []).length };
-    });
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(lists.length ? lists : [{ Note: 'No checked lists' }]), 'Lists checked');
-    var matched = lastMatchedRows.map(function (m) { var r = m.row; return { Container: ctnrOf(r), Slot: slotOf(r), Operator: oprOf(r), 'Size/Type': sztpOf(r), POD: podOf(r), 'Matched list': m.source || '' }; });
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(matched.length ? matched : [{ Note: 'No matched rows' }]), 'Matched');
-    var manual = [];
-    lists.forEach(function (l) {
-      (l.tables || []).forEach(function (t) {
-        (t.manualRows || []).forEach(function (ri) {
-          var row = t.rows[ri] || [], o = { File: l.file || '', Sheet: t.sheet || '' };
-          (t.headers || []).forEach(function (h, ci) { if (h) o[h] = row[ci] == null ? '' : row[ci]; });
-          manual.push(o);
-        });
-      });
-    });
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(manual.length ? manual : [{ Note: 'No manual additions' }]), 'Manual entries');
-    var verified = [];
-    lists.forEach(function (l) {
-      (l.tables || []).forEach(function (t) {
-        (t.verifiedRows || []).forEach(function (ri) {
-          var row = t.rows[ri] || [], o = { File: l.file || '', Sheet: t.sheet || '' };
-          (t.headers || []).forEach(function (h, ci) { if (h) o[h] = row[ci] == null ? '' : row[ci]; });
-          verified.push(o);
-        });
-      });
-    });
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(verified.length ? verified : [{ Note: 'No verified rows' }]), 'Verified containers');
-    XLSX.writeFile(wb, 'loading_list_checks_' + new Date().toISOString().slice(0, 10) + '.xlsx');
-    toast('Exported loading-list checks.');
-  }
-  function listStatusFilterName(key) {
-    return { manual: 'MANUAL', matched: 'MATCHED', opr: 'OPR MISMATCH', ctnr: 'CONTAINER MISMATCH', num: 'NUMBER MISMATCH', size: 'SIZE MISMATCH', missing: 'MISSING', extra: 'LIST ONLY' }[key] || String(key || '').toUpperCase();
-  }
-  function handleListStatusClick(el) {
-    var type = el.dataset.rcListStatus;
-    if (!type) return;
-    if (listContentsStatusFilter === type) {
-      listContentsStatusFilter = ''; listContentsStatusFilterLabel = '';
-    } else {
-      listContentsStatusFilter = type;
-      listContentsStatusFilterLabel = String(el.textContent || type).trim();
-    }
-    renderListContents(false);
-    if (listContentsStatusFilter) toast('Loading list filtered: ' + listContentsStatusFilterLabel + '. Click the badge again to clear.');
-  }
-  function listFeValue(v) {
-    var s = up(v);
-    if (s === 'E' || s === 'EMPTY' || s === 'EMPTY/FULL' || s === 'EMPTY / FULL') return 'E';
-    if (s === 'F' || s === 'FULL' || s === 'FULL/EMPTY') return 'F';
-    return s;
-  }
-  function fillListFilterSelect(id, allLabel, values, current, labelFn) {
-    var el = $(id); if (!el) return;
-    var seen = {}, opts = '<option value="">' + esc(allLabel) + '</option>';
-    values.forEach(function (v) {
-      var k = String(v == null ? '' : v); if (!k || seen[k]) return; seen[k] = 1;
-      opts += '<option value="' + esc(k) + '">' + esc(labelFn ? labelFn(k) : k) + '</option>';
-    });
-    if (current && !seen[current]) opts += '<option value="' + esc(current) + '">' + esc(current) + '</option>';
-    el.innerHTML = opts;
-    el.value = current || '';
-    el.disabled = !values.length;
-  }
-  function fillListFilterOptions(info) {
-    if (!info) return;
-    var rows = info.rows || [];
-    function unique(idx, norm) {
-      if (idx < 0) return [];
-      var seen = {}, out = [], header = up((info.headers || [])[idx] || '');
-      rows.forEach(function (r) {
-        var v = String(r[idx] == null ? '' : r[idx]).trim();
-        if (norm) v = norm(v);
-        if (!v || v === header || seen[v]) return; seen[v] = 1; out.push(v);
-      });
-      return out;
-    }
-    var oprs = unique(info.oprIdx, up).sort();
-    var pods = unique(info.podIdx, up).sort();
-    var pols = unique(info.polIdx, up).sort();
-    var types = unique(info.sizeIdx, up).sort();
-    var weights = unique(info.weightIdx);
-    var fes = unique(info.feIdx, listFeValue);
-    weights.sort(function (a, b) { var na = parseFloat(a), nb = parseFloat(b); return (!isNaN(na) && !isNaN(nb)) ? na - nb : a.localeCompare(b); });
-    fes.sort();
-    fillListFilterSelect('rcListFilterOpr', 'All operators', oprs, listContentsFilterOpr);
-    fillListFilterSelect('rcListFilterPod', 'All PODs', pods, listContentsFilterPod);
-    fillListFilterSelect('rcListFilterPol', 'All POLs', pols, listContentsFilterPol);
-    fillListFilterSelect('rcListFilterType', 'All types', types, listContentsFilterType, function (v) { var sc = sizeClass(v); return (sc === '2' ? '20′ · ' : sc === '4' ? '40′ · ' : '') + v; });
-    fillListFilterSelect('rcListFilterWeight', 'All weights', weights, listContentsFilterWeight);
-    fillListFilterSelect('rcListFilterFe', 'All F/E', fes, listContentsFilterFe, function (v) { return v === 'E' ? 'Empty' : v === 'F' ? 'Full' : v; });
-    if (!types.length) { if ($('rcListFilterType')) $('rcListFilterType').disabled = true; }
-    if (!weights.length) { if ($('rcListFilterWeight')) $('rcListFilterWeight').disabled = true; }
-    if (!fes.length) { if ($('rcListFilterFe')) $('rcListFilterFe').disabled = true; }
-    return { opr: oprs, pod: pods, pol: pols, type: types, weight: weights, fe: fes };
-  }
-  function listFilterKeyForColumn(ci, info) {
-    if (ci === info.oprIdx) return 'opr';
-    if (ci === info.podIdx) return 'pod';
-    if (ci === info.polIdx) return 'pol';
-    if (ci === info.sizeIdx) return 'type';
-    if (ci === info.weightIdx) return 'weight';
-    if (ci === info.feIdx) return 'fe';
-    return '';
-  }
-  function listFilterStateValue(key) {
-    return key === 'opr' ? listContentsFilterOpr : key === 'pod' ? listContentsFilterPod : key === 'pol' ? listContentsFilterPol : key === 'type' ? listContentsFilterType : key === 'weight' ? listContentsFilterWeight : key === 'fe' ? listContentsFilterFe : '';
-  }
-  function listHeaderFilterCell(key, label, current, values) {
-    var list = values || [];
-    var opts = '';
-    list.forEach(function (v) {
-      var text = v;
-      if (key === 'type') { var sc = sizeClass(v); text = (sc === '2' ? '20′ · ' : sc === '4' ? '40′ · ' : '') + v; }
-      else if (key === 'fe') text = v === 'F' ? 'Full' : v === 'E' ? 'Empty' : v;
-      opts += '<option value="' + esc(v) + '"' + (v === current ? ' selected' : '') + '>' + esc(text) + '</option>';
-    });
-    if (current && list.indexOf(current) < 0) opts += '<option value="' + esc(current) + '" selected>' + esc(current) + '</option>';
-    var all = '<option value="">All</option>' + opts;
-    return '<th class="rc-col-head' + (current ? ' rc-col-filtered' : '') + '" data-col-filter="' + key + '" title="Click ' + esc(label) + ' to filter"><span class="rc-col-title">' + esc(label) + '</span><span class="rc-col-caret">▾</span>' + (current ? '<span class="rc-col-filter-value">' + esc(current) + '</span>' : '') + '<select class="rc-col-filter" data-rc-list-col-filter="' + key + '" aria-label="Filter ' + esc(label) + '">' + all + '</select></th>';
-  }
-  function listFieldValue(headers, row, re) {
-    for (var i = 0; i < headers.length; i++) if (re.test(headers[i] || '')) return String(row[i] == null ? '' : row[i]).trim();
-    return '';
-  }
-  function listStatusFor(ctnr, isManual, manifestCtnrs, issueMap) {
-    if (isManual) return { key: 'manual', label: 'MANUAL', cls: 'manual' };
-    var c = up(ctnr);
-    if (issueMap[c]) {
-      var t = issueMap[c].type;
-      var labels = { opr: 'OPR MISMATCH', ctnr: 'CONTAINER MISMATCH', num: 'NUMBER MISMATCH', size: 'SIZE MISMATCH', missing: 'MISSING', extra: 'LIST ONLY' };
-      return { key: t, label: labels[t] || String(t).toUpperCase(), cls: t };
-    }
-    if (manifestCtnrs[c]) return { key: 'matched', label: 'MATCHED', cls: 'matched' };
-    return { key: 'extra', label: 'LIST ONLY', cls: 'extra' };
-  }
-  function renderListContents(resetSearch) {
-    var panel = $('rcListContents'); if (!panel) return;
-    var l = null;
-    lists.forEach(function (x) { if (x.id === listContentsId) l = x; });
-    if (!l) { panel.hidden = true; return; }
-    panel.hidden = false;
-    if (resetSearch) {
-      listContentsQuery = '';
-      if ($('rcListSearch')) $('rcListSearch').value = '';
-    }
-    var tables = (l.tables && l.tables.length) ? l.tables : [{
-      sheet: l.sheet || '',
-      headers: ['Container', 'Operator', 'Size', 'F/E', 'POL', 'POD', 'Slot', 'Seal', 'Weight', 'Booking', 'BL'],
-      rows: (l.items || []).map(function (it) { return [it.ctnr, it.opr, it.size, it.fe, it.pol, it.pod, it.slot, it.seal, it.weight, it.booking, it.bl]; })
-    }];
-    if (listContentsSheet < 0 || listContentsSheet >= tables.length) listContentsSheet = 0;
-    var totalRows = 0, totalManual = 0;
-    tables.forEach(function (t) { totalRows += (t.rows || []).length; totalManual += (t.manualRows || []).length; });
-    if ($('rcListTitle')) $('rcListTitle').textContent = l.file + (l.sheet ? ' · ' + l.sheet : '');
-    if ($('rcListMeta')) $('rcListMeta').textContent = totalRows.toLocaleString() + ' list rows · ' + tables.length + ' sheet' + (tables.length === 1 ? '' : 's') + ' · ' + totalManual.toLocaleString() + ' manual' + ((l.snapshots || []).length ? ' · ' + l.snapshots.length + ' snapshot' + (l.snapshots.length === 1 ? '' : 's') : '') + (l.vessel ? ' · ' + l.vessel + (l.voyage ? ' ' + l.voyage : '') : '') + (l.opr ? ' · operator ' + l.opr : ' · operator not set');
-    var manifestCtnrs = {};
-    rows().forEach(function (r) { var c = ctnrOf(r); if (c) manifestCtnrs[c] = 1; });
-    var issueMap = {};
-    lastIssues.forEach(function (i) { if (i.ctnr) issueMap[up(i.ctnr)] = i; if (i.proposed) issueMap[up(i.proposed)] = i; });
-    var q = String(listContentsQuery || '').toLowerCase().trim();
-    var infos = tables.map(function (t, ti) {
-      var headers = (t.headers || []).map(function (v) { return String(v == null ? '' : v).trim(); });
-      var rows = (t.rows || []).map(function (r) { return (r || []).map(function (v) { return String(v == null ? '' : v); }); });
-      var maxCols = Math.max(headers.length, rows.reduce(function (m, r) { return Math.max(m, r.length); }, 0));
-      var keep = [];
-      for (var ci = 0; ci < maxCols; ci++) {
-        if (headers[ci] || rows.some(function (r) { return String(r[ci] == null ? '' : r[ci]).trim(); })) keep.push(ci);
-      }
-      var sizeIdx = listSizeIndex(headers, rows);
-      var containerIdx = listContainerIndex(headers, rows);
-      var runningIdx = -1, oprIdx = -1, podIdx = -1, polIdx = -1, weightIdx = -1, feIdx = -1;
-      headers.forEach(function (h, hi) {
-        if (runningIdx < 0 && /^(R\/N|RN|SQ|S\.?NO\.?|NO\.?)$/i.test(h)) runningIdx = hi;
-        if (oprIdx < 0 && /^(OPRT|OPERATOR|OPR)$/i.test(h)) oprIdx = hi;
-        if (podIdx < 0 && /^(POD|FPD)$/i.test(h)) podIdx = hi;
-        if (polIdx < 0 && /^(POL|T\/S)$/i.test(h)) polIdx = hi;
-        if (weightIdx < 0 && /^(WGT|WEIGHT|WT|KGS|KILO|KILOS|GROSS WEIGHT|G\.W\.?)$/i.test(h)) weightIdx = hi;
-        if (feIdx < 0 && /^(EMPTY\/FULL|F\/E|FE|EMPTY|FULL|F\.E\.?|E\/F)$/i.test(h)) feIdx = hi;
-      });
-      var manualRows = t.manualRows || [], verifiedRows = t.verifiedRows || [];
-      var qRows = [];
-      rows.forEach(function (r, ri) {
-        if (q && !keep.some(function (ci) { return String(r[ci] == null ? '' : r[ci]).toLowerCase().indexOf(q) >= 0; })) return;
-        if (listContentsFilterOpr && (oprIdx < 0 || String(r[oprIdx] || '').toLowerCase().indexOf(listContentsFilterOpr.toLowerCase()) < 0)) return;
-        if (listContentsFilterPod && (podIdx < 0 || String(r[podIdx] || '').toLowerCase().indexOf(listContentsFilterPod.toLowerCase()) < 0)) return;
-        if (listContentsFilterPol && (polIdx < 0 || String(r[polIdx] || '').toLowerCase().indexOf(listContentsFilterPol.toLowerCase()) < 0)) return;
-        if (listContentsFilterType && (sizeIdx < 0 || up(r[sizeIdx]) !== listContentsFilterType)) return;
-        if (listContentsFilterWeight && (weightIdx < 0 || String(r[weightIdx] == null ? '' : r[weightIdx]).trim() !== listContentsFilterWeight)) return;
-        if (listContentsFilterFe && (feIdx < 0 || listFeValue(r[feIdx]) !== listContentsFilterFe)) return;
-        var rowCtr = containerIdx >= 0 ? String(r[containerIdx] || '').trim() : '';
-        qRows.push({ r: r, ri: ri, st: listStatusFor(rowCtr, manualRows.indexOf(ri) >= 0, manifestCtnrs, issueMap) });
-      });
-      var matched = qRows.filter(function (m) {
-        if (listContentsStatusFilter && m.st.key !== listContentsStatusFilter) return false;
-        if (listContentsSize && (sizeIdx < 0 || sizeClass(m.r[sizeIdx]) !== listContentsSize)) return false;
-        var isManual = manualRows.indexOf(m.ri) >= 0, isVerified = verifiedRows.indexOf(m.ri) >= 0;
-        if (listContentsRowFilter === 'manual' && !isManual) return false;
-        if (listContentsRowFilter === 'verified' && !isVerified) return false;
-        if (listContentsRowFilter === 'unverified' && isVerified) return false;
-        return true;
-      });
-      return { t: t, idx: ti, headers: headers, rows: rows, keep: keep, qRows: qRows, matched: matched, containerIdx: containerIdx, sizeIdx: sizeIdx, runningIdx: runningIdx, oprIdx: oprIdx, podIdx: podIdx, polIdx: polIdx, weightIdx: weightIdx, feIdx: feIdx, manualRows: manualRows, verifiedRows: verifiedRows };
-    });
-    if (q && !listContentsSearchAll) {
-      var hit = infos[listContentsSheet];
-      if (!hit || !hit.qRows.length) {
-        for (var si = 0; si < infos.length; si++) if (infos[si].qRows.length) { listContentsSheet = si; break; }
-      }
-    }
-    var active = infos[listContentsSheet] || infos[0];
-    var tabs = $('rcListSheetTabs');
-    if (tabs) tabs.innerHTML = infos.map(function (info) {
-      return '<button type="button" class="rc-lp-tab' + (info.idx === listContentsSheet ? ' active' : '') + '" data-rc-list-sheet="' + info.idx + '" role="tab" aria-selected="' + (info.idx === listContentsSheet ? 'true' : 'false') + '">' + esc(info.t.sheet || ('Sheet ' + (info.idx + 1))) + '<span>' + info.qRows.length.toLocaleString() + '</span></button>';
-    }).join('');
-    var sizeTabs = $('rcListSizeTabs');
-    if (sizeTabs) {
-      if (active && active.sizeIdx >= 0) {
-        var c20 = 0, c40 = 0;
-        active.qRows.forEach(function (m) { var sc = sizeClass(m.r[active.sizeIdx]); if (sc === '2') c20++; else if (sc === '4') c40++; });
-        sizeTabs.innerHTML = '<span class="rc-lp-sizelabel">Size</span>' +
-          '<button type="button" class="rc-lp-size-btn' + (!listContentsSize ? ' active' : '') + '" data-rc-list-size="">All <b>' + active.qRows.length.toLocaleString() + '</b></button>' +
-          '<button type="button" class="rc-lp-size-btn' + (listContentsSize === '2' ? ' active' : '') + '" data-rc-list-size="2">20′ <b>' + c20.toLocaleString() + '</b></button>' +
-          '<button type="button" class="rc-lp-size-btn' + (listContentsSize === '4' ? ' active' : '') + '" data-rc-list-size="4">40′ <b>' + c40.toLocaleString() + '</b></button>';
-      } else sizeTabs.innerHTML = '';
-    }
-    var sortedMatched = active ? active.matched.slice() : [];
-    if (active && active.containerIdx >= 0 && (listContentsSort === 'az' || listContentsSort === 'za')) {
-      var dir = listContentsSort === 'az' ? 1 : -1;
-      sortedMatched.sort(function (a, b) {
-        var av = up(a.r[active.containerIdx] || ''), bv = up(b.r[active.containerIdx] || '');
-        return dir * av.localeCompare(bv, 'en', { numeric: true, sensitivity: 'base' });
-      });
-    }
-    if ($('rcListSort')) $('rcListSort').value = listContentsSort || '';
-    var headerFilterData = fillListFilterOptions(active) || {};
-    if ($('rcListRowFilter')) $('rcListRowFilter').value = listContentsRowFilter || '';
-    if ($('rcListStatusFilter')) $('rcListStatusFilter').value = listContentsStatusFilter || '';
-    if ($('rcListLegend')) Array.prototype.forEach.call($('rcListLegend').querySelectorAll('[data-rc-legend-status]'), function (b) { b.classList.toggle('active', b.dataset.rcLegendStatus === listContentsStatusFilter); });
-    if ($('rcListFilterOpr')) $('rcListFilterOpr').value = listContentsFilterOpr || '';
-    if ($('rcListFilterPod')) $('rcListFilterPod').value = listContentsFilterPod || '';
-    if ($('rcListFilterPol')) $('rcListFilterPol').value = listContentsFilterPol || '';
-    if ($('rcListFilterType')) $('rcListFilterType').value = listContentsFilterType || '';
-    if ($('rcListFilterWeight')) $('rcListFilterWeight').value = listContentsFilterWeight || '';
-    if ($('rcListFilterFe')) $('rcListFilterFe').value = listContentsFilterFe || '';
-    if ($('rcListSearchAll')) $('rcListSearchAll').checked = !!listContentsSearchAll;
-    if ($('rcListStatusFilterClear')) { $('rcListStatusFilterClear').hidden = !listContentsStatusFilter; $('rcListStatusFilterClear').textContent = listContentsStatusFilter ? 'Status: ' + (listContentsStatusFilterLabel || listContentsStatusFilter) + ' ✕' : ''; }
-    if (panel) panel.classList.toggle('rc-lp-compact', !!listContentsCompact);
-    if ($('rcListCompactBtn')) $('rcListCompactBtn').textContent = listContentsCompact ? 'Normal view' : 'Compact';
-    var host = $('rcListTables');
-    if (!host) return;
-    var searchAllMode = !!(listContentsSearchAll && q);
-    if (searchAllMode) {
-      var allRows = [];
-      infos.forEach(function (info) {
-        info.matched.forEach(function (m) {
-          var r = m.r, ctr = info.containerIdx >= 0 ? String(r[info.containerIdx] || '').trim() : '';
-          var st = listStatusFor(ctr, info.manualRows.indexOf(m.ri) >= 0, manifestCtnrs, issueMap);
-          allRows.push('<tr data-rc-list-container="' + esc(ctr) + '"><td>' + esc(info.t.sheet || '—') + '</td><td>' + esc(info.runningIdx >= 0 ? r[info.runningIdx] : '') + '</td><td class="mono"><b>' + esc(ctr || '—') + '</b></td><td>' + esc(info.sizeIdx >= 0 ? r[info.sizeIdx] : '') + '</td><td>' + esc(info.oprIdx >= 0 ? r[info.oprIdx] : '') + '</td><td>' + esc(info.podIdx >= 0 ? r[info.podIdx] : '') + '</td><td>' + esc(info.polIdx >= 0 ? r[info.polIdx] : '') + '</td><td><button type="button" class="rc-list-status ' + st.cls + '" data-rc-list-status="' + st.key + '" data-rc-list-status-ctnr="' + esc(ctr) + '" data-rc-list-status-key="' + info.idx + '|' + m.ri + '">' + esc(st.label) + '</button></td><td><button type="button" class="rc-mini" data-rc-list-open-sheet="' + info.idx + '">Open</button></td></tr>');
-        });
-      });
-      host.innerHTML = '<div class="rc-lp-sheet"><div class="rc-lp-sheet-title">Search results across all sheets</div>' + (allRows.length ? '<div class="rc-tblwrap"><table class="rc-tbl"><thead><tr><th>Sheet</th><th>R/N</th><th>Container</th><th>Size</th><th>Operator</th><th>POD</th><th>POL</th><th>Status</th><th>Open</th></tr></thead><tbody>' + allRows.join('') + '</tbody></table></div>' : '<div class="rc-bd-empty">No rows across any sheet match these filters.</div>') + '</div>';
-      if ($('rcListCount')) $('rcListCount').textContent = allRows.length.toLocaleString() + ' matches across ' + infos.length + ' sheet' + (infos.length === 1 ? '' : 's') + ' · ' + totalRows.toLocaleString() + ' total rows';
-    } else if (!active || !sortedMatched.length) {
-      host.innerHTML = '<div class="rc-lp-sheet" style="padding:16px;color:var(--muted)">' + (q || listContentsFilterOpr || listContentsFilterPod || listContentsFilterPol ? 'No listed rows match these filters.' : listContentsSize ? 'No ' + (listContentsSize === '2' ? '20′' : '40′') + ' rows in this sheet.' : 'This sheet has no data rows.') + '</div>';
-      if ($('rcListCount')) $('rcListCount').textContent = '0 rows on ' + (active ? active.t.sheet || 'this sheet' : 'this sheet');
-    } else {
-      var head = '<tr><th class="rc-lp-check"><input type="checkbox" data-rc-list-select-all aria-label="Select visible containers"></th><th class="rc-lp-check"><input type="checkbox" data-rc-list-verify-all aria-label="Verify visible containers"></th>' + active.keep.map(function (ci) {
-        var filterKey = listFilterKeyForColumn(ci, active);
-        if (filterKey) return listHeaderFilterCell(filterKey, active.headers[ci] || '—', listFilterStateValue(filterKey), headerFilterData[filterKey] || []);
-        var sortable = active.containerIdx >= 0 && ci === active.containerIdx;
-        var arrow = sortable ? (listContentsSort === 'az' ? ' ▲' : listContentsSort === 'za' ? ' ▼' : ' ↕') : '';
-        return '<th' + (sortable ? ' class="rc-sortable" data-rc-list-sort="container"' : '') + '>' + esc(active.headers[ci] || '—') + arrow + '</th>';
-      }).join('') + '<th class="rc-lp-actions">Actions</th></tr>';
-      var body = sortedMatched.map(function (m) {
-        var r = m.r, ri = m.ri, key = active.idx + '|' + ri;
-        var container = active.containerIdx >= 0 ? String(r[active.containerIdx] || '').trim() : '';
-        var checked = listContentsSelected[key] ? ' checked' : '';
-        var disabled = container ? '' : ' disabled title="No container number on this row"';
-        var isManual = active.manualRows.indexOf(ri) >= 0;
-        var isVerified = active.verifiedRows.indexOf(ri) >= 0;
-        var st = listStatusFor(container, isManual, manifestCtnrs, issueMap);
-        var badge = container ? '<button type="button" class="rc-list-status ' + st.cls + '" data-rc-list-status="' + st.key + '" data-rc-list-status-ctnr="' + esc(container) + '" data-rc-list-status-key="' + key + '">' + esc(st.label) + '</button>' : '';
-        var cells = active.keep.map(function (ci) {
-          var val = esc(r[ci] == null ? '' : r[ci]);
-          return '<td>' + val + (ci === active.containerIdx ? ' ' + badge : '') + (isManual && ci === active.containerIdx ? ' <button type="button" class="rc-manual-tag" data-rc-list-status="manual" data-rc-list-status-ctnr="' + esc(container) + '" data-rc-list-status-key="' + key + '">MANUAL</button>' : '') + '</td>';
-        }).join('');
-        var actions = isManual ? '<button type="button" class="rc-mini" data-rc-edit-manual="' + key + '">Edit</button> <button type="button" class="rc-mini danger" data-rc-delete-manual="' + key + '">Delete</button>' : '<span class="dim">—</span>';
-        return '<tr' + (isManual ? ' class="rc-manual-row" data-rc-manual="1"' : '') + ' data-rc-list-container="' + esc(container) + '"><td class="rc-lp-check"><input type="checkbox" data-rc-list-row="' + key + '" data-rc-list-container="' + esc(container) + '"' + checked + disabled + ' aria-label="Select ' + esc(container || 'row') + '"></td><td class="rc-lp-check"><input type="checkbox" data-rc-list-verify-row="' + key + '"' + (isVerified ? ' checked' : '') + ' aria-label="Verify ' + esc(container || 'row') + '"></td>' + cells + '<td class="rc-lp-actions">' + actions + '</td></tr>';
-      }).join('');
-      host.innerHTML = '<div class="rc-lp-sheet"><div class="rc-lp-sheet-title">' + esc(active.t.sheet || l.sheet || 'Sheet') + '</div><div class="rc-tblwrap"><table class="rc-tbl"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div></div>';
-      var sizeLabel = listContentsSize === '2' ? '20′ only' : listContentsSize === '4' ? '40′ only' : '';
-      if ($('rcListCount')) $('rcListCount').textContent = (q ? sortedMatched.length.toLocaleString() + ' matching' : sortedMatched.length.toLocaleString() + ' rows') + (sizeLabel ? ' · ' + sizeLabel : '') + (listContentsRowFilter ? ' · ' + listContentsRowFilter : '') + ' on ' + (active.t.sheet || 'this sheet') + ' · ' + totalRows.toLocaleString() + ' rows across ' + tables.length + ' sheet' + (tables.length === 1 ? '' : 's');
-    }
-    var keys = Object.keys(listContentsSelected);
-    var selectedManual = 0;
-    keys.forEach(function (k) {
-      var parts = k.split('|'), info = infos[parseInt(parts[0], 10)]; if (info && info.manualRows.indexOf(parseInt(parts[1], 10)) >= 0) selectedManual++;
-    });
-    if ($('rcListSelectedCount')) $('rcListSelectedCount').textContent = keys.length.toLocaleString() + ' selected';
-    if ($('rcListCopySelected')) $('rcListCopySelected').disabled = !keys.length;
-    if ($('rcListClearSelected')) $('rcListClearSelected').disabled = !keys.length;
-    if ($('rcListVerifySelected')) $('rcListVerifySelected').disabled = !keys.length;
-    if ($('rcListUnverifySelected')) $('rcListUnverifySelected').disabled = !keys.length;
-    if ($('rcListDeleteManual')) $('rcListDeleteManual').disabled = !selectedManual;
-    if ($('rcListUndoDelete')) $('rcListUndoDelete').hidden = !listUndoDelete;
-    if ($('rcListVerifiedCount')) {
-      var vc = active ? active.verifiedRows.filter(function (ri) { return ri < active.rows.length; }).length : 0;
-      $('rcListVerifiedCount').textContent = 'Verified ' + vc.toLocaleString() + ' / ' + (active ? active.rows.length.toLocaleString() : '0');
-    }
-    var allBox = host.querySelector('[data-rc-list-select-all]');
-    if (allBox) {
-      var boxes = host.querySelectorAll('[data-rc-list-row]:not(:disabled)');
-      var all = boxes.length && Array.prototype.every.call(boxes, function (b) { return b.checked; });
-      allBox.checked = !!all;
-      allBox.indeterminate = !all && Array.prototype.some.call(boxes, function (b) { return b.checked; });
-    }
-    var verifyAll = host.querySelector('[data-rc-list-verify-all]');
-    if (verifyAll) {
-      var vboxes = host.querySelectorAll('[data-rc-list-verify-row]');
-      var vall = vboxes.length && Array.prototype.every.call(vboxes, function (b) { return b.checked; });
-      verifyAll.checked = !!vall;
-      verifyAll.indeterminate = !vall && Array.prototype.some.call(vboxes, function (b) { return b.checked; });
-    }
   }
   function renderTabs() {
     var bkgOver = lastBkgRows.filter(function (r) { return r.status === 'over'; }).length;
@@ -10690,11 +9629,8 @@ window.addEventListener('beforeunload', function(e){
     if (bp) bp.hidden = tab !== 'booking';
     if (lp) lp.hidden = tab !== 'lists';
   }
-  function kpi(label, value, cls, attrs) {
-    var action = attrs && attrs.action ? String(attrs.action) : '';
-    var inner = '<b>' + esc(value) + '</b><span>' + esc(label) + '</span>';
-    if (action) return '<button type="button" class="rc-kpi rc-kpi-btn ' + (cls || '') + '" data-rc-kpi="' + esc(action) + '" title="Click to focus ' + esc(label) + '">' + inner + '</button>';
-    return '<div class="rc-kpi ' + (cls || '') + '">' + inner + '</div>';
+  function kpi(label, value, cls) {
+    return '<div class="rc-kpi ' + (cls || '') + '"><b>' + esc(value) + '</b><span>' + esc(label) + '</span></div>';
   }
   function sizeCell(b, l, label) {
     var cls = l > b ? ' over' : (l === b && b > 0 ? ' full' : '');
@@ -10732,7 +9668,6 @@ window.addEventListener('beforeunload', function(e){
       $('rcBkgBody').innerHTML = '<tr><td colspan="13" style="padding:18px;color:var(--muted)">No booking file loaded. Use <b>📑 Booking file</b> above to add the booking prospect for this voyage.</td></tr>';
       $('rcBkgFoot').innerHTML = '';
       $('rcBkgNote').textContent = '';
-      if ($('rcBalanceBreakdown')) { $('rcBalanceBreakdown').hidden = true; $('rcBalanceBreakdown').innerHTML = ''; }
       return;
     }
     var snap = bookingSnapshot();
@@ -10742,13 +9677,13 @@ window.addEventListener('beforeunload', function(e){
     var scope = bookingFeScope();
     var scopeLabel = scope === 'F' ? 'Full' : scope === 'E' ? 'Empty' : 'Full + empty';
     $('rcBkgKpis').innerHTML =
-      kpi('Booked TEU · ' + scopeLabel, fmt(t.booked), '', { action: 'booked' }) +
-      kpi('Loaded TEU', fmt(t.loaded), 'blue', { action: 'loaded' }) +
-      kpi('Balance TEU', (t.balance >= 0 ? '+' : '') + fmt(t.balance), t.balance < 0 ? 'red' : 'green', { action: 'balance' }) +
-      kpi('Balance 20′ / 40′', (t.b20 >= 0 ? '+' : '') + fmt(t.b20) + ' / ' + (t.b40 >= 0 ? '+' : '') + fmt(t.b40), (t.b20 < 0 || t.b40 < 0) ? 'red' : 'green', { action: 'balance2040' }) +
-      kpi('Overbooked', t.over + (t.teuOver ? ' · ' + fmt(t.overTeu) + ' TEU over' : ''), t.over ? 'red' : '', { action: 'over' }) +
-      kpi('Size over', t.sizeOver + (t.sizeOver ? ' · ' + fmt(t.sizeOverBoxes) + (t.sizeOverBoxes === 1 ? ' box' : ' boxes') : ''), t.sizeOver ? 'red' : '', { action: 'size' }) +
-      kpi('Unmapped TEU', fmt(Object.keys(snap.unmapped).reduce(function (s, k) { return s + snap.unmapped[k].teu; }, 0)), Object.keys(snap.unmapped).length ? 'amber' : '', { action: 'unmapped' });
+      kpi('Booked TEU · ' + scopeLabel, fmt(t.booked)) +
+      kpi('Loaded TEU', fmt(t.loaded), 'blue') +
+      kpi('Balance TEU', (t.balance >= 0 ? '+' : '') + fmt(t.balance), t.balance < 0 ? 'red' : 'green') +
+      kpi('Balance 20′ / 40′', (t.b20 >= 0 ? '+' : '') + fmt(t.b20) + ' / ' + (t.b40 >= 0 ? '+' : '') + fmt(t.b40), (t.b20 < 0 || t.b40 < 0) ? 'red' : 'green') +
+      kpi('Overbooked', t.over + (t.teuOver ? ' · ' + fmt(t.overTeu) + ' TEU over' : ''), t.over ? 'red' : '') +
+      kpi('Size over', t.sizeOver + (t.sizeOver ? ' · ' + fmt(t.sizeOverBoxes) + (t.sizeOverBoxes === 1 ? ' box' : ' boxes') : ''), t.sizeOver ? 'red' : '') +
+      kpi('Unmapped TEU', fmt(Object.keys(snap.unmapped).reduce(function (s, k) { return s + snap.unmapped[k].teu; }, 0)), Object.keys(snap.unmapped).length ? 'amber' : '');
 
     var banner = $('rcBkgBanner');
     var msgs = [];
@@ -10788,10 +9723,9 @@ window.addEventListener('beforeunload', function(e){
 
     var list = snap.rows.slice();
     if (overOnly) list = list.filter(function (r) { return r.status === 'over' || r.status === 'unbooked'; });
-    if (sizeOnly) list = list.filter(function (r) { return r.booked > 0 && r.sizeOver && r.sizeOver.length; });
     var body = $('rcBkgBody');
     if (!list.length) {
-      $('rcBkgBody').innerHTML = '<tr><td colspan="13" style="padding:16px;color:var(--muted)">Nothing to show' + (overOnly || sizeOnly ? ' with the current booking-row tile filter' : '') + '.</td></tr>';
+      body.innerHTML = '<tr><td colspan="13" style="padding:16px;color:var(--muted)">Nothing to show' + (overOnly ? ' with the “overbooked only” filter' : '') + '.</td></tr>';
     } else {
       body.innerHTML = list.map(function (r) {
         var bal = (r.balance > 0 ? '+' : '') + fmt(r.balance);
@@ -10844,111 +9778,6 @@ window.addEventListener('beforeunload', function(e){
     if (noBookingOps.length) notes.push('No booking rows for manifest operator(s): <b>' + esc(noBookingOps.join(', ')) + '</b>.');
     if (bkg.vessel) notes.push('Booking vessel: <b>' + esc(bkg.vessel) + (bkg.voyage ? ' ' + esc(bkg.voyage) : '') + '</b>.');
     $('rcBkgNote').innerHTML = notes.join(' ');
-    renderBalanceBreakdown();
-  }
-  function renderBalanceBreakdown() {
-    var el = $('rcBalanceBreakdown'); if (!el) return;
-    if (!bkg || !bookingBreakdown) { el.hidden = true; el.innerHTML = ''; return; }
-    var snap = bookingSnapshot(), rows = snap.rows || [], byOpr = {}, byPair = {};
-    function add(target, key, row) {
-      var a = target[key] || (target[key] = { opr: row.opr, pod: row.pod || '—', q20: 0, l20: 0, q40: 0, l40: 0, qhc: 0, lhc: 0, booked: 0, loaded: 0 });
-      a.q20 += row.q20 || 0; a.l20 += row.l20 || 0; a.q40 += row.q40 || 0; a.l40 += row.l40 || 0;
-      a.qhc += row.qhc || 0; a.lhc += row.lhc || 0; a.booked += row.booked || 0; a.loaded += row.loaded || 0;
-    }
-    rows.forEach(function (r) {
-      add(byOpr, r.opr, r);
-      add(byPair, r.opr + '|' + (r.pod || '—'), r);
-    });
-    function cell(v, suffix) {
-      var cls = v < 0 ? ' style="color:#fca5a5;font-weight:700"' : v > 0 ? ' style="color:#6ee7b7;font-weight:700"' : '';
-      return '<td class="r"' + cls + '>' + (v > 0 ? '+' : '') + fmt(v) + (suffix || '') + '</td>';
-    }
-    function rowHtml(a, withPod) {
-      var b20 = a.q20 - a.l20, b40 = (a.q40 + a.qhc) - (a.l40 + a.lhc), bteu = a.booked - a.loaded;
-      return '<tr><td class="opr">' + esc(a.opr) + '</td>' + (withPod ? '<td>' + esc(a.pod) + '</td>' : '') +
-        cell(b20) + cell(b40) + cell(bteu) + '<td class="r">' + fmt(a.booked) + '</td><td class="r">' + fmt(a.loaded) + '</td></tr>';
-    }
-    var oprRows = Object.keys(byOpr).sort().map(function (k) { return rowHtml(byOpr[k], false); }).join('');
-    var pairRows = Object.keys(byPair).sort().map(function (k) { return rowHtml(byPair[k], true); }).join('');
-    var tot = { opr: 'TOTAL', pod: 'All PODs', q20: 0, l20: 0, q40: 0, l40: 0, qhc: 0, lhc: 0, booked: 0, loaded: 0 };
-    rows.forEach(function (r) { ['q20','l20','q40','l40','qhc','lhc','booked','loaded'].forEach(function (k) { tot[k] += r[k] || 0; }); });
-    var label = bookingBreakdown === 'balance2040' ? 'Balance 20′ / 40′' : 'Balance TEU';
-    el.hidden = false;
-    el.innerHTML = '<div class="rc-bd-head"><div><b>' + label + ' breakdown</b><div class="rc-bd-sub">By operator and by operator / POD · ' + esc(bookingFeScope() === 'F' ? 'full' : bookingFeScope() === 'E' ? 'empty' : 'full + empty') + '</div></div><button type="button" class="rc-mini" data-rc-bd-close>Hide</button></div>' +
-      '<div class="rc-bd-sec">By operator</div><div class="rc-bd-wrap"><table class="rc-bd-tbl"><thead><tr><th>Operator</th><th class="r">20′ Balance</th><th class="r">40′ Balance</th><th class="r">TEU Balance</th><th class="r">Booked TEU</th><th class="r">Loaded TEU</th></tr></thead><tbody>' + oprRows + '</tbody><tfoot>' + rowHtml(tot, false) + '</tfoot></table></div>' +
-      '<div class="rc-bd-sec">By operator + POD</div><div class="rc-bd-wrap"><table class="rc-bd-tbl"><thead><tr><th>Operator</th><th>POD</th><th class="r">20′ Balance</th><th class="r">40′ Balance</th><th class="r">TEU Balance</th><th class="r">Booked TEU</th><th class="r">Loaded TEU</th></tr></thead><tbody>' + pairRows + '</tbody><tfoot>' + rowHtml(tot, true) + '</tfoot></table></div>';
-    var close = el.querySelector('[data-rc-bd-close]');
-    if (close) close.addEventListener('click', function () { bookingBreakdown = ''; renderBalanceBreakdown(); });
-  }
-  function applyListDetailFilter() {
-    var q = String(listDetailQuery || '').toLowerCase().trim();
-    var rows = document.querySelectorAll('#rcListDetail [data-rc-detail-row]');
-    var shown = 0;
-    Array.prototype.forEach.call(rows, function (tr) {
-      var hit = !q || String(tr.getAttribute('data-rc-detail-search') || '').toLowerCase().indexOf(q) >= 0;
-      tr.hidden = !hit;
-      if (hit) shown++;
-    });
-    if (document.getElementById('rcListDetailCount')) document.getElementById('rcListDetailCount').textContent = shown.toLocaleString() + ' of ' + rows.length.toLocaleString() + ' rows';
-  }
-  function renderListDetail() {
-    var el = $('rcListDetail'); if (!el) return;
-    if (!lists.length || !listKpiView) { el.hidden = true; el.innerHTML = ''; return; }
-    var kind = listKpiView;
-    var title = kind === 'lists' ? 'Lists checked' : kind === 'listed' ? 'Listed boxes' : kind === 'snapshot' ? 'Snapshot comparison' : 'Matched containers';
-    var sub = kind === 'lists'
-      ? lastCheckedLists.length.toLocaleString() + ' loading list' + (lastCheckedLists.length === 1 ? '' : 's') + ' in the current operator scope'
-      : kind === 'listed' ? lastListedItems.length.toLocaleString() + ' unique containers on the checked lists'
-      : kind === 'snapshot' ? (lastSnapshotDiff ? lastSnapshotDiff.name + ' vs current · ' + lastSnapshotDiff.rows.length + ' difference' + (lastSnapshotDiff.rows.length === 1 ? '' : 's') : 'No snapshot comparison')
-      : lastMatchedRows.length.toLocaleString() + ' manifest rows matched with no issue';
-    var html = '<div class="rc-bd-head"><div><b>' + title + '</b><div class="rc-bd-sub">' + sub + '</div></div><button type="button" class="rc-mini" data-rc-listdetail-close>Hide</button></div>';
-    if (kind === 'lists') {
-      if (!lastCheckedLists.length) html += '<div class="rc-bd-empty">No loading list is in the current operator filter.</div>';
-      else {
-        var active = activeOprFilter();
-        html += '<div class="rc-bd-wrap"><table class="rc-bd-tbl"><thead><tr><th>Source file</th><th>Sheet</th><th>Operator</th><th class="r">Items</th><th class="r">In scope</th></tr></thead><tbody>' +
-          lastCheckedLists.map(function (l) {
-            var inScope = l.items.filter(function (it) { return itemInScope(it, l, active); }).length;
-            return '<tr><td>' + esc(l.file || '—') + '</td><td>' + esc(l.sheet || '—') + '</td><td class="opr">' + esc(l.opr || '—') + '</td><td class="r">' + fmt(l.items.length) + '</td><td class="r">' + fmt(inScope) + '</td></tr>';
-          }).join('') + '</tbody></table></div>';
-      }
-    } else if (kind === 'snapshot') {
-      var diffs = (lastSnapshotDiff && lastSnapshotDiff.rows) || [];
-      if (!diffs.length) html += '<div class="rc-bd-empty">No changes since the snapshot.</div>';
-      else html += '<div class="rc-bd-wrap"><table class="rc-bd-tbl"><thead><tr><th>Change</th><th>Container</th><th>Field</th><th>Before</th><th>After</th></tr></thead><tbody>' +
-        diffs.map(function (d) { return '<tr><td>' + esc(d.change) + '</td><td class="mono"><b>' + esc(d.ctnr) + '</b></td><td>' + esc(d.field || '—') + '</td><td>' + esc(d.before) + '</td><td>' + esc(d.after) + '</td></tr>'; }).join('') +
-        '</tbody></table></div>';
-    } else {
-      var isListed = kind === 'listed';
-      var data = isListed ? lastListedItems : lastMatchedRows;
-      html += '<input type="search" class="rc-lp-search" id="rcListDetailSearch" value="' + esc(listDetailQuery || '') + '" placeholder="Search container, operator, POD, size, source…" autocomplete="off">' +
-        '<div class="rc-lp-count" id="rcListDetailCount">' + data.length.toLocaleString() + ' of ' + data.length.toLocaleString() + ' rows</div>';
-      if (!data.length) html += '<div class="rc-bd-empty">No data for this section in the current scope.</div>';
-      else {
-        var head, rowsHtml;
-        if (isListed) {
-          head = '<tr><th>Container</th><th>Operator</th><th>Size</th><th>Slot</th><th>POL</th><th>POD</th><th>Source list</th></tr>';
-          rowsHtml = data.map(function (it) {
-            var search = [it.ctnr, it.opr, it.size, it.slot, it.pol, it.pod, (it.sources || []).join(' ')].join(' ').toLowerCase();
-            return '<tr data-rc-detail-row data-rc-detail-search="' + esc(search) + '"><td class="mono"><b>' + esc(it.ctnr || '—') + '</b></td><td>' + esc(it.opr || '—') + '</td><td>' + esc(it.size || '—') + '</td><td>' + esc(it.slot || '—') + '</td><td>' + esc(it.pol || '—') + '</td><td>' + esc(it.pod || '—') + '</td><td class="dim">' + esc((it.sources || []).join(' · ') || '—') + '</td></tr>';
-          }).join('');
-        } else {
-          head = '<tr><th>Container</th><th>Slot</th><th>Operator</th><th>Size/Type</th><th>F/E</th><th>POD</th><th>Matched list</th></tr>';
-          rowsHtml = data.map(function (m) {
-            var r = m.row;
-            var c = ctnrOf(r), slot = slotOf(r), opr = oprOf(r), sz = sztpOf(r), pod = podOf(r), fe = up(pick(r, 'fe'));
-            var search = [c, slot, opr, sz, fe, pod, m.source].join(' ').toLowerCase();
-            return '<tr data-rc-detail-row data-rc-detail-search="' + esc(search) + '"><td class="mono"><b>' + esc(c || '—') + '</b></td><td>' + esc(slot || '—') + '</td><td>' + esc(opr || '—') + '</td><td>' + esc(sz || '—') + '</td><td>' + esc(fe || '—') + '</td><td>' + esc(pod || '—') + '</td><td class="dim">' + esc(m.source || '—') + '</td></tr>';
-          }).join('');
-        }
-        html += '<div class="rc-bd-wrap"><table class="rc-bd-tbl"><thead>' + head + '</thead><tbody>' + rowsHtml + '</tbody></table></div>';
-      }
-    }
-    el.hidden = false;
-    el.innerHTML = html;
-    var close = el.querySelector('[data-rc-listdetail-close]');
-    if (close) close.addEventListener('click', function () { listKpiView = ''; listDetailQuery = ''; renderListDetail(); });
-    applyListDetailFilter();
   }
   function renderLists() {
     if (!lists.length) {
@@ -10959,23 +9788,20 @@ window.addEventListener('beforeunload', function(e){
       $('rcLlNote').textContent = '';
       $('rcFixAllOpr').disabled = true;
       $('rcFixAllNum').disabled = true;
-      renderListContents(false);
-      renderListDetail();
       return;
     }
     var issues = computeIssues();
     var s = issueStats;
     var flabels = activeFilterLabels();
     $('rcLlKpis').innerHTML =
-      kpi('Lists checked', fmt(s.checkedLists || 0) + (flabels.length ? ' / ' + fmt(lists.length) : ''), '', { action: 'lists' }) +
-      kpi('Listed boxes', fmt(s.listed), '', { action: 'listed' }) +
-      kpi('Matched', fmt(s.matched), 'green', { action: 'matched' }) +
-      kpi('Operator mismatch', fmt(s.opr), s.opr ? 'amber' : '', { action: 'opr' }) +
-      kpi('Container mismatch', fmt(s.ctnr || 0), s.ctnr ? 'amber' : '', { action: 'ctnr' }) +
-      kpi('Number mismatch', fmt(s.num), s.num ? 'red' : '', { action: 'num' }) +
-      kpi('Size mismatch', fmt(s.size), s.size ? 'amber' : '', { action: 'size' }) +
-      kpi('Not on list', fmt(s.missing), s.missing ? 'amber' : '', { action: 'missing' }) +
-      kpi('List-only', fmt(s.extra), '', { action: 'extra' });
+      kpi('Lists checked', fmt(s.checkedLists || 0) + (flabels.length ? ' / ' + fmt(lists.length) : '')) +
+      kpi('Listed boxes', fmt(s.listed)) +
+      kpi('Matched', fmt(s.matched), 'green') +
+      kpi('Operator mismatch', fmt(s.opr), s.opr ? 'amber' : '') +
+      kpi('Container mismatch', fmt(s.ctnr || 0), s.ctnr ? 'amber' : '') +
+      kpi('Number mismatch', fmt(s.num), s.num ? 'red' : '') +
+      kpi('Not on list', fmt(s.missing), s.missing ? 'amber' : '') +
+      kpi('List-only', fmt(s.extra));
 
     var shown = issues.filter(function (i) { return issueFilter === 'all' || i.type === issueFilter; });
     var limit = 300;
@@ -11000,7 +9826,7 @@ window.addEventListener('beforeunload', function(e){
         var manifest = i.type === 'opr' ? esc(i.manifest) : i.type === 'num' ? esc(i.ctnr) : i.type === 'size' ? esc(i.manifest) : i.type === 'ctnr' ? esc(i.manifest || '—') : i.type === 'missing' ? esc(i.manifest || '—') : '—';
         var listVal = i.type === 'opr' ? esc(i.listOpr) : i.type === 'num' ? esc(i.proposed) : i.type === 'size' ? esc(i.listSize) : i.type === 'missing' ? '<span class="dim">not found</span>' : i.type === 'ctnr' ? esc(i.listOpr) + (i.listSize ? ' · ' + esc(i.listSize) : '') : esc(i.ctnr) + (i.listOpr ? ' <span class="dim">(' + esc(i.listOpr) + ')</span>' : '');
         if (i.listName && (i.slotMismatch || i.type === 'missing' || i.type === 'extra')) listVal += '<div class="rc-subctnr">' + esc(i.listName) + '</div>';
-        var tagLabel = i.type === 'opr' ? 'Operator' : i.type === 'ctnr' ? 'Container' : i.type === 'num' ? (i.serialFix ? 'Prefix' : 'Number') : i.type === 'size' ? 'Size' : i.type === 'missing' ? 'Not on list' : 'List only';
+        var tagLabel = i.type === 'opr' ? 'Operator' : i.type === 'ctnr' ? 'Container' : i.type === 'num' ? 'Number' : i.type === 'size' ? 'Size' : i.type === 'missing' ? 'Not on list' : 'List only';
         var cCell = esc(i.ctnr);
         if (i.manifestCtnr && up(i.manifestCtnr) !== up(i.ctnr)) cCell += '<div class="rc-subctnr">slot has ' + esc(i.manifestCtnr) + '</div>';
         return '<tr' + (i.reason ? ' title="' + esc(i.reason) + '"' : '') + '>' +
@@ -11020,12 +9846,10 @@ window.addEventListener('beforeunload', function(e){
     if (flabels.length) notes.push('Checks follow the main filters: <b>' + esc(flabels.join(' · ')) + '</b>.');
     if (!s.checkedLists) notes.push('No loading list is mapped to the selected operator — set the list operator in its dropdown above.');
     notes.push('Showing ' + Math.min(shown.length, limit) + ' of ' + shown.length + ' issues.');
-    if (s.num) notes.push('A number proposal comes from the loading list: exact 7-digit serial (including a corrected prefix) or prefix/size near-match (±2 characters).');
+    if (s.num) notes.push('A number proposal comes from the loading list, matched by container prefix and size (±2 characters).');
     if (s.extra) notes.push('<b>' + fmt(s.extra) + '</b> listed container(s) are not in the manifest — check whether they were omitted from the ASC.');
     if (lastIssues.some(function (i) { return i.slotMismatch; })) notes.push('Slot-scoped lists are compared by Cell/Slot: the small “slot has …” line is the manifest box expected at that position. These need review and are not bulk-fixed.');
     $('rcLlNote').innerHTML = notes.join(' ');
-    renderListContents(false);
-    renderListDetail();
   }
   function renderSection() {
     if (!$('rcSection')) return;
@@ -11069,7 +9893,7 @@ window.addEventListener('beforeunload', function(e){
       var exists = rows().some(function (r) { return r !== row && ctnrOf(r) === it.proposed; });
       if (exists) { toast('Cannot use ' + it.proposed + ' — another line already has it.'); return false; }
       row.Container = it.proposed;
-      if (it.listOpr && it.changeOpr !== false && oprOf(row) !== it.listOpr) row.OPR = it.listOpr;
+      if (it.listOpr && oprOf(row) !== it.listOpr) row.OPR = it.listOpr;
     } else if (it.type === 'size') {
       row.SzTp = it.listSize;
     } else return false;
@@ -11188,7 +10012,7 @@ window.addEventListener('beforeunload', function(e){
     var chain = Promise.resolve(), added = 0;
     Array.prototype.slice.call(files).forEach(function (file) {
       chain = chain.then(function () {
-        return readWorkbook(file, true).then(function (wb) {
+        return readWorkbook(file).then(function (wb) {
           var parsed = parseLoadingWorkbook(wb, file.name);
           if (!parsed.length) return;
           lists = lists.filter(function (x) { return x.file !== file.name; });
@@ -11247,14 +10071,8 @@ window.addEventListener('beforeunload', function(e){
       if (rl) {
         lists = lists.filter(function (l) { return l.id !== rl.dataset.rmList; });
         if (!lists.length && bkg) tab = 'booking';
-        if (listContentsId === rl.dataset.rmList) listContentsId = '';
         refresh();
         persistRecon();
-        return;
-      }
-      if (!e.target.closest('select,button,input')) {
-        var open = e.target.closest('[data-open-list]');
-        if (open) openListContents(open.dataset.openList);
       }
     });
     chips.addEventListener('change', function (e) {
@@ -11279,218 +10097,11 @@ window.addEventListener('beforeunload', function(e){
 
     $('rcOverOnly').addEventListener('change', function () {
       overOnly = this.checked;
-      sizeOnly = false;
       renderBooking();
-    });
-    function focusIssueTile(action) {
-      if (['lists', 'listed', 'matched'].indexOf(action) >= 0) {
-        listKpiView = listKpiView === action ? '' : action;
-        listDetailQuery = '';
-        renderLists();
-        if (listKpiView && $('rcListDetail')) $('rcListDetail').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        return;
-      }
-      if (['opr', 'ctnr', 'num', 'size', 'missing', 'extra'].indexOf(action) < 0) return;
-      listKpiView = '';
-      listDetailQuery = '';
-      issueFilter = action;
-      var sel = $('rcIssueFilter'); if (sel) sel.value = action;
-      renderLists();
-      var target = $('rcLlBody'); if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-    function focusBookingTile(action) {
-      if (!bkg) return;
-      var cb = $('rcOverOnly');
-      if (action === 'balance' || action === 'balance2040') {
-        bookingBreakdown = bookingBreakdown === action ? '' : action;
-        renderBooking();
-        if (bookingBreakdown && $('rcBalanceBreakdown')) $('rcBalanceBreakdown').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        return;
-      }
-      if (action === 'unmapped') {
-        if ($('rcBkgMap')) $('rcBkgMap').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        return;
-      }
-      if (action === 'over') { overOnly = true; sizeOnly = false; bookingBreakdown = ''; if (cb) cb.checked = true; }
-      else if (action === 'size') { overOnly = false; sizeOnly = true; bookingBreakdown = ''; if (cb) cb.checked = false; }
-      else { overOnly = false; sizeOnly = false; bookingBreakdown = ''; if (cb) cb.checked = false; }
-      renderBooking();
-      var table = $('rcBkgBody'); if (table) table.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-    if ($('rcLlKpis')) $('rcLlKpis').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-rc-kpi]'); if (b) focusIssueTile(b.dataset.rcKpi);
-    });
-    if ($('rcListDetail')) $('rcListDetail').addEventListener('input', function (e) {
-      if (e.target.id === 'rcListDetailSearch') { listDetailQuery = e.target.value; applyListDetailFilter(); }
-    });
-    if ($('rcBkgKpis')) $('rcBkgKpis').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-rc-kpi]'); if (b) focusBookingTile(b.dataset.rcKpi);
     });
     $('rcIssueFilter').addEventListener('change', function () {
       issueFilter = this.value;
       renderLists();
-    });
-    if ($('rcListSearch')) $('rcListSearch').addEventListener('input', function () {
-      listContentsQuery = this.value;
-      renderListContents(false);
-    });
-    if ($('rcListClose')) $('rcListClose').addEventListener('click', function () {
-      listContentsId = ''; listContentsQuery = ''; listContentsSelected = {}; listContentsSheet = 0; listContentsSize = ''; listContentsSort = ''; listContentsRowFilter = ''; listContentsStatusFilter = ''; listContentsStatusFilterLabel = ''; listContentsFilterOpr = ''; listContentsFilterPod = ''; listContentsFilterPol = ''; listContentsFilterType = ''; listContentsFilterWeight = ''; listContentsFilterFe = ''; listContentsSearchAll = false; editingListRow = ''; listUndoDelete = null; lastSnapshotDiff = null; if ($('rcListAddForm')) $('rcListAddForm').hidden = true; if ($('rcListAddSave')) $('rcListAddSave').textContent = 'Add to list'; renderListContents(true);
-    });
-    if ($('rcListSheetTabs')) $('rcListSheetTabs').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-rc-list-sheet]'); if (!b) return;
-      listContentsSheet = parseInt(b.dataset.rcListSheet, 10) || 0;
-      listContentsSearchAll = false;
-      renderListContents(false);
-    });
-    if ($('rcListSizeTabs')) $('rcListSizeTabs').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-rc-list-size]'); if (!b) return;
-      listContentsSize = b.dataset.rcListSize || '';
-      renderListContents(false);
-    });
-    if ($('rcListSort')) $('rcListSort').addEventListener('change', function () {
-      listContentsSort = this.value || '';
-      renderListContents(false);
-    });
-    if ($('rcListRowFilter')) $('rcListRowFilter').addEventListener('change', function () {
-      listContentsRowFilter = this.value || '';
-      renderListContents(false);
-    });
-    if ($('rcListStatusFilter')) $('rcListStatusFilter').addEventListener('change', function () {
-      listContentsStatusFilter = this.value || '';
-      listContentsStatusFilterLabel = listStatusFilterName(listContentsStatusFilter);
-      renderListContents(false);
-    });
-    if ($('rcListLegend')) $('rcListLegend').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-rc-legend-status]'); if (!b) return;
-      listContentsStatusFilter = listContentsStatusFilter === b.dataset.rcLegendStatus ? '' : b.dataset.rcLegendStatus;
-      listContentsStatusFilterLabel = listStatusFilterName(listContentsStatusFilter);
-      renderListContents(false);
-    });
-    if ($('rcListFilterOpr')) $('rcListFilterOpr').addEventListener('change', function () { listContentsFilterOpr = this.value || ''; renderListContents(false); });
-    if ($('rcListFilterPod')) $('rcListFilterPod').addEventListener('change', function () { listContentsFilterPod = this.value || ''; renderListContents(false); });
-    if ($('rcListFilterPol')) $('rcListFilterPol').addEventListener('change', function () { listContentsFilterPol = this.value || ''; renderListContents(false); });
-    if ($('rcListFilterType')) $('rcListFilterType').addEventListener('change', function () { listContentsFilterType = this.value || ''; renderListContents(false); });
-    if ($('rcListFilterWeight')) $('rcListFilterWeight').addEventListener('change', function () { listContentsFilterWeight = this.value || ''; renderListContents(false); });
-    if ($('rcListFilterFe')) $('rcListFilterFe').addEventListener('change', function () { listContentsFilterFe = this.value || ''; renderListContents(false); });
-    if ($('rcListSearchAll')) $('rcListSearchAll').addEventListener('change', function () {
-      listContentsSearchAll = this.checked;
-      if (this.checked && !String(listContentsQuery || '').trim()) toast('Enter a search term to search across all sheets.');
-      renderListContents(false);
-    });
-    if ($('rcListCompactBtn')) $('rcListCompactBtn').addEventListener('click', function () {
-      listContentsCompact = !listContentsCompact;
-      this.textContent = listContentsCompact ? 'Normal view' : 'Compact';
-      renderListContents(false);
-    });
-    if ($('rcListStatusFilterClear')) $('rcListStatusFilterClear').addEventListener('click', function () {
-      listContentsStatusFilter = ''; listContentsStatusFilterLabel = ''; renderListContents(false);
-    });
-    if ($('rcListClearFilters')) $('rcListClearFilters').addEventListener('click', function () {
-      listContentsQuery = ''; listContentsSize = ''; listContentsSort = ''; listContentsRowFilter = ''; listContentsFilterOpr = ''; listContentsFilterPod = ''; listContentsFilterPol = ''; listContentsFilterType = ''; listContentsFilterWeight = ''; listContentsFilterFe = ''; listContentsSearchAll = false; listContentsStatusFilter = ''; listContentsStatusFilterLabel = '';
-      if ($('rcListSearch')) $('rcListSearch').value = '';
-      renderListContents(false);
-    });
-    if ($('rcListSnapshotBtn')) $('rcListSnapshotBtn').addEventListener('click', saveListSnapshot);
-    if ($('rcListCompareBtn')) $('rcListCompareBtn').addEventListener('click', compareListSnapshot);
-    if ($('rcListPrintBtn')) $('rcListPrintBtn').addEventListener('click', function () { window.print(); });
-    if ($('rcListExportBtn')) $('rcListExportBtn').addEventListener('click', exportUpdatedList);
-    if ($('rcListReportBtn')) $('rcListReportBtn').addEventListener('click', exportListChecksReport);
-    if ($('rcListVerifySelected')) $('rcListVerifySelected').addEventListener('click', function () { setVerifiedForKeys(Object.keys(listContentsSelected), true); });
-    if ($('rcListUnverifySelected')) $('rcListUnverifySelected').addEventListener('click', function () { setVerifiedForKeys(Object.keys(listContentsSelected), false); });
-    if ($('rcListDeleteManual')) $('rcListDeleteManual').addEventListener('click', function () {
-      var l = currentList(); if (!l) return;
-      var keys = Object.keys(listContentsSelected).filter(function (k) {
-        var p = k.split('|'), t = l.tables && l.tables[parseInt(p[0], 10)];
-        return t && (t.manualRows || []).indexOf(parseInt(p[1], 10)) >= 0;
-      });
-      if (!keys.length) { toast('Select manual rows first.'); return; }
-      deleteManualRows(keys);
-    });
-    if ($('rcListUndoDelete')) $('rcListUndoDelete').addEventListener('click', undoManualDelete);
-    if ($('rcListTables')) $('rcListTables').addEventListener('click', function (e) {
-      var st = e.target.closest('[data-rc-list-status]');
-      if (st) { handleListStatusClick(st); return; }
-      var ed = e.target.closest('[data-rc-edit-manual]');
-      if (ed) { startEditManualRow(ed.dataset.rcEditManual); return; }
-      var del = e.target.closest('[data-rc-delete-manual]');
-      if (del) { deleteManualRows([del.dataset.rcDeleteManual]); return; }
-      var openSheet = e.target.closest('[data-rc-list-open-sheet]');
-      if (openSheet) {
-        listContentsSearchAll = false;
-        listContentsSheet = parseInt(openSheet.dataset.rcListOpenSheet, 10) || 0;
-        renderListContents(false);
-        if ($('rcListContents')) $('rcListContents').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        return;
-      }
-      if (e.target.closest('[data-rc-list-sort]')) {
-        listContentsSort = listContentsSort === 'az' ? 'za' : 'az';
-        renderListContents(false);
-      }
-    });
-    if ($('rcListAddBtn')) $('rcListAddBtn').addEventListener('click', function () {
-      if (editingListRow) { resetManualForm(); }
-      if ($('rcListAddForm')) { $('rcListAddForm').hidden = false; if ($('rcAddCtnr')) $('rcAddCtnr').focus(); }
-    });
-    if ($('rcListAddCancel')) $('rcListAddCancel').addEventListener('click', function () {
-      resetManualForm();
-    });
-    if ($('rcListAddForm')) $('rcListAddForm').addEventListener('submit', function (e) {
-      e.preventDefault(); addManualListEntry();
-    });
-    if ($('rcListTables')) $('rcListTables').addEventListener('change', function (e) {
-      var colSel = e.target.closest('[data-rc-list-col-filter]');
-      if (colSel) {
-        var fk = colSel.dataset.rcListColFilter, fv = colSel.value || '';
-        if (fk === 'opr') listContentsFilterOpr = fv;
-        else if (fk === 'pod') listContentsFilterPod = fv;
-        else if (fk === 'pol') listContentsFilterPol = fv;
-        else if (fk === 'type') listContentsFilterType = fv;
-        else if (fk === 'weight') listContentsFilterWeight = fv;
-        else if (fk === 'fe') listContentsFilterFe = fv;
-        renderListContents(false);
-        return;
-      }
-      var verifyBox = e.target.closest('[data-rc-list-verify-row]');
-      if (verifyBox) { setVerifiedForKeys([verifyBox.dataset.rcListVerifyRow], verifyBox.checked); return; }
-      var verifyAll = e.target.closest('[data-rc-list-verify-all]');
-      if (verifyAll) {
-        var vboxes = $('rcListTables').querySelectorAll('[data-rc-list-verify-row]');
-        var vkeys = Array.prototype.map.call(vboxes, function (b) { return b.dataset.rcListVerifyRow; });
-        setVerifiedForKeys(vkeys, verifyAll.checked);
-        return;
-      }
-      var rowBox = e.target.closest('[data-rc-list-row]');
-      if (rowBox) {
-        if (rowBox.checked) listContentsSelected[rowBox.dataset.rcListRow] = rowBox.dataset.rcListContainer || '';
-        else delete listContentsSelected[rowBox.dataset.rcListRow];
-        renderListContents(false);
-        return;
-      }
-      var allBox = e.target.closest('[data-rc-list-select-all]');
-      if (allBox) {
-        var boxes = $('rcListTables').querySelectorAll('[data-rc-list-row]:not(:disabled)');
-        Array.prototype.forEach.call(boxes, function (b) {
-          if (allBox.checked) listContentsSelected[b.dataset.rcListRow] = b.dataset.rcListContainer || '';
-          else delete listContentsSelected[b.dataset.rcListRow];
-        });
-        renderListContents(false);
-      }
-    });
-    if ($('rcListClearSelected')) $('rcListClearSelected').addEventListener('click', function () {
-      listContentsSelected = {}; renderListContents(false);
-    });
-    if ($('rcListCopySelected')) $('rcListCopySelected').addEventListener('click', function () {
-      var values = Object.keys(listContentsSelected).sort().map(function (k) { return listContentsSelected[k]; }).filter(Boolean);
-      if (!values.length) return;
-      var text = values.join('\n');
-      function copied() { if (typeof toast === 'function') toast('Copied ' + values.length + ' container' + (values.length === 1 ? '' : 's') + '.'); }
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(copied, function () {});
-      else {
-        var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); copied(); } catch (e) {}
-        ta.remove();
-      }
     });
     $('rcFixAllOpr').addEventListener('click', function () { fixAll('opr'); });
     $('rcFixAllNum').addEventListener('click', function () { fixAll('num'); });
@@ -14947,12 +13558,7 @@ window.addEventListener('beforeunload', function(e){
     if (window.__pwaBound) return;
     window.__pwaBound = true;
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
-      navigator.serviceWorker.register('./sw.js').then(function (reg) { try { reg.update(); } catch (e) {} }).catch(function () {});
-      navigator.serviceWorker.addEventListener('controllerchange', function () {
-        if (window.__oprSwReloaded) return;
-        window.__oprSwReloaded = true;
-        location.reload();
-      });
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
     }
     window.addEventListener('beforeinstallprompt', function (e) {
       e.preventDefault(); deferredPrompt = e; refresh();
@@ -14965,22 +13571,14 @@ window.addEventListener('beforeunload', function(e){
     window.addEventListener('online', function () { flushPending(); refresh(); });
     window.addEventListener('beforeunload', function () { if (hasData()) saveDraft(true); });
     var lastSig = '';
-    function savingBlocked() {
-      var ids = ['modalOverlay', 'opsOverlay', 'syncOverlay', 'aiPanel', 'drawer'];
-      for (var i = 0; i < ids.length; i++) {
-        var el = document.getElementById(ids[i]);
-        if (el && (el.classList.contains('active') || el.classList.contains('open'))) return true;
-      }
-      return false;
-    }
     timer = setInterval(function () {
-      if (!hasData() || savingBlocked()) return;
+      if (!hasData()) return;
       var dirty = typeof dataDirty !== 'undefined' && !!dataDirty;
       var sig = allData.length + '|' + (dirty ? 1 : 0);
       if (dirty || sig !== lastSig) saveDraft(true);
       lastSig = sig;
       if (!navigator.onLine && dirty) setPending();
-    }, 15000);
+    }, 5000);
     refresh();
     setTimeout(flushPending, 1500);
   }
